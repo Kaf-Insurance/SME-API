@@ -564,6 +564,9 @@
   .sidebar::-webkit-scrollbar { width: 4px; }
   .sidebar::-webkit-scrollbar-thumb { background: var(--kaf-purple); border-radius: 4px; }
   .sidebar::-webkit-scrollbar-track { background: transparent; }
+  .sidebar-group-content::-webkit-scrollbar { width: 4px; }
+  .sidebar-group-content::-webkit-scrollbar-thumb { background: var(--kaf-purple); border-radius: 4px; }
+  .sidebar-group-content::-webkit-scrollbar-track { background: transparent; }
 
   /* ── Nav active state ── */
   .sidebar nav a.active {
@@ -921,12 +924,14 @@
   }
   .sidebar nav .toggle-header a.toggle-text:hover { color: #fff; }
   .sidebar-group-content {
-    overflow: hidden;
-    max-height: 2000px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    max-height: calc(100vh - 220px);
     transition: max-height 0.35s ease, opacity 0.25s ease, padding 0.25s ease;
     opacity: 1;
   }
   .sidebar-group.collapsed .sidebar-group-content {
+    overflow: hidden;
     max-height: 0;
     opacity: 0;
     padding-top: 0;
