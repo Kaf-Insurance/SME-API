@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KAF — API Documentation Portal</title>
+<title>KAF — SME Brokerage API V1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -89,7 +89,7 @@
     margin-top: 6px;
     letter-spacing: 1px;
   }
-  .sidebar nav { padding: 0 16px; }
+  .sidebar nav { padding: 0 16px; overflow-x: auto; }
   .sidebar nav a {
     display: block;
     color: #c4b0cc;
@@ -100,6 +100,8 @@
     transition: all 0.25s cubic-bezier(.4,0,.2,1);
     margin-bottom: 2px;
     border-left: 3px solid transparent;
+    white-space: nowrap;
+    min-width: fit-content;
   }
   .sidebar nav a:hover {
     background: rgba(107,2,125,0.25);
@@ -339,6 +341,9 @@
     transition: all 0.3s cubic-bezier(.4,0,.2,1);
     border: 1px solid transparent;
     cursor: default;
+    max-width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
   }
   .endpoint:hover {
     transform: translateY(-2px);
@@ -372,6 +377,8 @@
     box-shadow: var(--shadow-sm);
     font-size: 13.5px;
     transition: box-shadow 0.3s;
+    display: block;
+    overflow-x: auto;
   }
   table:hover {
     box-shadow: var(--shadow-md);
@@ -890,61 +897,6 @@
     .login-card { margin: 16px; padding: 32px 24px 28px; }
   }
 </style>
-<style>
-  .sidebar-group { margin-top: 14px; }
-  .sidebar nav .toggle-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    color: #fff;
-    font-weight: 800;
-    font-size: 14px;
-    padding: 8px 10px 8px 12px;
-    border-left: 3px solid var(--kaf-purple);
-    background: rgba(107,2,125,0.35);
-    border-radius: 6px;
-  }
-  .sidebar nav .toggle-header:hover { background: rgba(107,2,125,0.5); border-left-color: #c471ed; }
-  .sidebar nav .toggle-header a.toggle-text {
-    color: #fff;
-    text-decoration: none;
-    font-weight: 800;
-    font-size: 14px;
-    flex: 1;
-  }
-  .sidebar nav .toggle-header a.toggle-text:hover { color: #fff; }
-  .sidebar-group-content {
-    overflow: hidden;
-    max-height: 2000px;
-    transition: max-height 0.35s ease, opacity 0.25s ease, padding 0.25s ease;
-    opacity: 1;
-  }
-  .sidebar-group.collapsed .sidebar-group-content {
-    max-height: 0;
-    opacity: 0;
-    padding-top: 0;
-    padding-bottom: 0;
-  }
-  .toggle-arrow {
-    background: transparent;
-    border: none;
-    color: #fff;
-    font-size: 12px;
-    cursor: pointer;
-    padding: 4px;
-    margin-left: 6px;
-    transition: transform 0.25s ease;
-    opacity: 0.85;
-    line-height: 1;
-  }
-  .toggle-arrow:hover { opacity: 1; }
-  .sidebar-group.collapsed .toggle-arrow {
-    transform: rotate(-90deg);
-  }
-  .status-approved { background: #d1fae5; color: #065f46; }
-  .status-awaiting { background: #dbeafe; color: #1e40af; }
-  .status-paid     { background: #d1fae5; color: #065f46; }
-</style>
 </head>
 <body>
 
@@ -953,8 +905,8 @@
   <div class="login-card">
     <div class="login-logo">
       <img src="https://cdn.prod.website-files.com/66cda1fb23a068f9c28860b2/66dc1d41973146c2ff7c3881_LOGO.avif" alt="KAF">
-      <h2>KAF API Documentation Portal</h2>
-      <p>Unified API Documentation</p>
+      <h2>SME Brokerage API</h2>
+      <p>Documentation Portal</p>
     </div>
     <div class="login-error" id="loginError"></div>
     <form id="loginForm" autocomplete="on">
@@ -980,169 +932,88 @@
     <a href="https://www.kaf.com.eg/" target="_blank" rel="noopener noreferrer" title="Visit KAF">
       <img src="https://cdn.prod.website-files.com/66cda1fb23a068f9c28860b2/66dc1d41973146c2ff7c3881_LOGO.avif" alt="KAF">
     </a>
-    <p>API Documentation Portal</p>
+    <p>SME Brokerage API</p>
     <span class="version">V1.0 &bull; Staging</span>
   </div>
   <nav>
-  <div class="sidebar-group" data-api="sme">
-    <div class="section-title api-title toggle-header">
-      <a class="toggle-text" href="#sme-overview">SME Brokerage API</a>
-      <button class="toggle-arrow" aria-label="Toggle SME Brokerage API" aria-expanded="true">▾</button>
-    </div>
-    <div class="sidebar-group-content">
+    <a class="section-title">Authentication</a>
+    <a href="#s1-1"><span class="num">1.1</span>Login</a>
+    <a href="#s1-2"><span class="num">1.2</span>Refresh Token</a>
 
-      <a class="section-title">Authentication</a>
-      <a href="#sme-s1-1"><span class="num">1.1</span>Login</a>
-      <a href="#sme-s1-2"><span class="num">1.2</span>Refresh Token</a>
+    <a class="section-title">OCR Processing</a>
+    <a href="#s2-1"><span class="num">2.1</span>Process Document</a>
 
-      <a class="section-title">Lead Management</a>
-      <a href="#sme-s2-1"><span class="num">2.1</span>Create Lead</a>
-      <a href="#sme-s2-2"><span class="num">2.2</span>List Leads</a>
-      <a href="#sme-s2-3"><span class="num">2.3</span>Get Lead Details</a>
-      <a href="#sme-s2-4"><span class="num">2.4</span>Update Lead</a>
-      <a href="#sme-s2-5"><span class="num">2.5</span>Document Status</a>
-      <a href="#sme-s2-6"><span class="num">2.6</span>Upload Tax ID</a>
-      <a href="#sme-s2-7"><span class="num">2.7</span>Upload Commercial Reg.</a>
-      <a href="#sme-s2-8"><span class="num">2.8</span>Upload KYC</a>
-      <a href="#sme-s2-9"><span class="num">2.9</span>Upload Broker of Record</a>
+    <a class="section-title">Lead Management</a>
+    <a href="#s3-1"><span class="num">3.1</span>Create Lead</a>
+    <a href="#s3-2"><span class="num">3.2</span>List Leads</a>
+    <a href="#s3-3"><span class="num">3.3</span>Get Lead Details</a>
+    <a href="#s3-4"><span class="num">3.4</span>Update Lead</a>
+    <a href="#s3-5"><span class="num">3.5</span>Document Status</a>
+    <a href="#s3-6"><span class="num">3.6</span>Upload Tax ID</a>
+    <a href="#s3-7"><span class="num">3.7</span>Upload Commercial Reg.</a>
+    <a href="#s3-8"><span class="num">3.8</span>Upload KYC</a>
+    <a href="#s3-9"><span class="num">3.9</span>Upload Broker of Record</a>
 
-      <a class="section-title">Quotations</a>
-      <a href="#sme-s3-1"><span class="num">3.1</span>Create Quotation</a>
-      <a href="#sme-s3-2"><span class="num">3.2</span>List Quotations</a>
-      <a href="#sme-s3-3"><span class="num">3.3</span>Get/Update Details</a>
-      <a href="#sme-s3-4"><span class="num">3.4</span>Document Status</a>
-      <a href="#sme-s3-5"><span class="num">3.5</span>Get Members</a>
-      <a href="#sme-s3-6"><span class="num">3.6</span>Update Members</a>
-      <a href="#sme-s3-7"><span class="num">3.7</span>Premium Breakdown</a>
+    <a class="section-title">Quotations</a>
+    <a href="#s4-1"><span class="num">4.1</span>Create Quotation</a>
+    <a href="#s4-2"><span class="num">4.2</span>List Quotations</a>
+    <a href="#s4-3"><span class="num">4.3</span>Get/Update Details</a>
+    <a href="#s4-4"><span class="num">4.4</span>Document Status</a>
+    <a href="#s4-5"><span class="num">4.5</span>Get Members</a>
+    <a href="#s4-6"><span class="num">4.6</span>Update Members</a>
+    <a href="#s4-7"><span class="num">4.7</span>Premium Breakdown</a>
 
-      <a class="section-title">Payment &amp; Reimbursement</a>
-      <a href="#sme-s4-1"><span class="num">4.1</span>Get Frequency</a>
-      <a href="#sme-s4-2"><span class="num">4.2</span>Update Frequency</a>
-      <a href="#sme-s4-3"><span class="num">4.3</span>Get Reimbursement</a>
-      <a href="#sme-s4-4"><span class="num">4.4</span>Set Employee</a>
-      <a href="#sme-s4-5"><span class="num">4.5</span>Set Company</a>
-      <a href="#sme-s4-6"><span class="num">4.6</span>Pool (Optional)</a>
+    <a class="section-title">Payment &amp; Reimbursement</a>
+    <a href="#s5-1"><span class="num">5.1</span>Get Frequency</a>
+    <a href="#s5-2"><span class="num">5.2</span>Update Frequency</a>
+    <a href="#s5-3"><span class="num">5.3</span>Get Reimbursement</a>
+    <a href="#s5-4"><span class="num">5.4</span>Set Employee</a>
+    <a href="#s5-5"><span class="num">5.5</span>Set Company</a>
+    <a href="#s5-6"><span class="num">5.6</span>Pool (Optional)</a>
 
-      <a class="section-title">Document Uploads</a>
-      <a href="#sme-s5-1"><span class="num">5.1</span>Signed Document</a>
+    <a class="section-title">Document Uploads</a>
+    <a href="#s6-1"><span class="num">6.1</span>Signed Document</a>
 
-      <a class="section-title">Status Transitions</a>
-      <a href="#sme-s6-1"><span class="num">6.1</span>Submit for Approval</a>
-      <a href="#sme-s6-2"><span class="num">6.2</span>Submit for Issuance</a>
+    <a class="section-title">Status Transitions</a>
+    <a href="#s7-1"><span class="num">7.1</span>Submit for Approval</a>
+    <a href="#s7-2"><span class="num">7.2</span>Submit for Issuance</a>
 
-      <a class="section-title">Document Downloads</a>
-      <a href="#sme-s7-1"><span class="num">7.1</span>Download Contract</a>
-      <a href="#sme-s7-2"><span class="num">7.2</span>Download Signed Quotation</a>
-      <a href="#sme-s7-3"><span class="num">7.3</span>Download Quotation PDF</a>
+    <a class="section-title">Document Downloads</a>
+    <a href="#s8-1"><span class="num">8.1</span>Download Contract</a>
+    <a href="#s8-2"><span class="num">8.2</span>Download Signed Quotation</a>
+    <a href="#s8-3"><span class="num">8.3</span>Download Quotation PDF</a>
 
-      <a class="section-title">Policy Management</a>
-      <a class="section-subtitle">Members</a>
-      <a href="#sme-s8-1"><span class="num">8.1</span>List Active Members</a>
-      <a href="#sme-s8-2"><span class="num">8.2</span>List All Members</a>
-      <a href="#sme-s8-3"><span class="num">8.3</span>Download Members Excel</a>
-      <a href="#sme-s8-4"><span class="num">8.4</span>Get Member Details</a>
-      <a class="section-subtitle">Invoices</a>
-      <a href="#sme-s8-5"><span class="num">8.5</span>List All Invoices</a>
-      <a href="#sme-s8-6"><span class="num">8.6</span>Get Invoice Details</a>
-      <a href="#sme-s8-7"><span class="num">8.7</span>Check Invoice Status</a>
-      <a href="#sme-s8-8"><span class="num">8.8</span>Download Invoice PDF</a>
-      <a href="#sme-s8-9"><span class="num">8.9</span>Members Breakdown Excel</a>
-      <a href="#sme-s8-10"><span class="num">8.10</span>Settle Invoice</a>
-      <a href="#sme-s8-11"><span class="num">8.11</span>Download Proof</a>
-      <a class="section-subtitle">Endorsement Requests</a>
-      <a href="#sme-s9-1"><span class="num">9.1</span>List ERs</a>
-      <a href="#sme-s9-2"><span class="num">9.2</span>Create ER</a>
-      <a href="#sme-s9-3"><span class="num">9.3</span>Get ER Details</a>
-      <a href="#sme-s9-4"><span class="num">9.4</span>Cancel ER</a>
-      <a href="#sme-s9-5"><span class="num">9.5</span>Add Item</a>
-      <a href="#sme-s9-6a"><span class="num">9.6</span>Export Template</a>
-      <a href="#sme-s9-6b"><span class="num">9.6</span>Import Excel</a>
-      <a href="#sme-s9-7"><span class="num">9.7</span>Remove Item</a>
-      <a href="#sme-s9-8"><span class="num">9.8</span>Submit ER</a>
+    <a class="section-title">Policy Management</a>
+    <a class="section-subtitle">Members</a>
+    <a href="#s9-1"><span class="num">9.1</span>List Active Members</a>
+    <a href="#s9-2"><span class="num">9.2</span>List All Members</a>
+    <a href="#s9-3"><span class="num">9.3</span>Download Members Excel</a>
+    <a href="#s9-4"><span class="num">9.4</span>Get Member Details</a>
+    <a class="section-subtitle">Invoices</a>
+    <a href="#s9-5"><span class="num">9.5</span>List All Invoices</a>
+    <a href="#s9-6"><span class="num">9.6</span>Get Invoice Details</a>
+    <a href="#s9-7"><span class="num">9.7</span>Check Invoice Status</a>
+    <a href="#s9-8"><span class="num">9.8</span>Download Invoice PDF</a>
+    <a href="#s9-9"><span class="num">9.9</span>Members Breakdown Excel</a>
+    <a href="#s9-10"><span class="num">9.10</span>Settle Invoice</a>
+    <a href="#s9-11"><span class="num">9.11</span>Download Proof</a>
+    <a class="section-subtitle">Endorsement Requests</a>
+    <a href="#s10-1"><span class="num">10.1</span>List ERs</a>
+    <a href="#s10-2"><span class="num">10.2</span>Create ER</a>
+    <a href="#s10-3"><span class="num">10.3</span>Get ER Details</a>
+    <a href="#s10-4"><span class="num">10.4</span>Cancel ER</a>
+    <a href="#s10-5"><span class="num">10.5</span>Add Item</a>
+    <a href="#s10-6a"><span class="num">10.6</span>Export Template</a>
+    <a href="#s10-6b"><span class="num">10.6</span>Import Excel</a>
+    <a href="#s10-7"><span class="num">10.7</span>Remove Item</a>
+    <a href="#s10-8"><span class="num">10.8</span>Submit ER</a>
 
-      <a class="section-title">Reference</a>
-      <a href="#sme-workflow">Workflow Summary</a>
-      <a href="#sme-status-flow">Status Flows</a>
-      <a href="#sme-er-workflow">ER Workflow</a>
-      <a href="#sme-invoice-flow">Invoice Settling</a>
-      <a href="#sme-endpoint-ref">Endpoint Table</a>
-    
-    </div>
-  </div>
-
-  <div class="sidebar-group" data-api="comm">
-    <div class="section-title api-title toggle-header">
-      <a class="toggle-text" href="#comm-overview">Broker Commission API</a>
-      <button class="toggle-arrow" aria-label="Toggle Broker Commission API" aria-expanded="true">▾</button>
-    </div>
-    <div class="sidebar-group-content">
-
-      <a class="section-title">Authentication</a>
-      <a href="#comm-s1-1"><span class="num">1.1</span>Login</a>
-
-      <a class="section-title">Bank Details</a>
-      <a href="#comm-s2-1"><span class="num">2.1</span>Get Bank Details</a>
-      <a href="#comm-s2-2"><span class="num">2.2</span>Add Bank Details</a>
-
-      <a class="section-title">Commissions</a>
-      <a href="#comm-s3-1"><span class="num">3.1</span>List Commissions</a>
-      <a href="#comm-s3-2"><span class="num">3.2</span>Commission Status</a>
-      <a href="#comm-s3-3"><span class="num">3.3</span>Upload E-Invoice</a>
-
-      <a class="section-title">Reference</a>
-      <a href="#comm-endpoint-ref">Endpoint Reference</a>
-      <a href="#comm-status-flow">Status Flow</a>
-      <a href="#comm-workflow">Workflow</a>
-    
-    </div>
-  </div>
-
-  <div class="sidebar-group" data-api="tail">
-    <div class="section-title api-title toggle-header">
-      <a class="toggle-text" href="#tail-overview">Tailored Group Life API</a>
-      <button class="toggle-arrow" aria-label="Toggle Tailored Group Life API" aria-expanded="true">▾</button>
-    </div>
-    <div class="sidebar-group-content">
-
-      <a class="section-title">Authentication</a>
-      <a href="#tail-s1-1"><span class="num">1.1</span>Login</a>
-
-      <a class="section-title">Lead Management</a>
-      <a href="#tail-s2-1"><span class="num">2.1</span>List Leads</a>
-      <a href="#tail-s2-2"><span class="num">2.2</span>Create Lead</a>
-
-      <a class="section-title">Quotations</a>
-      <a href="#tail-s3-1"><span class="num">3.1</span>Create Quotation</a>
-      <a href="#tail-s3-2"><span class="num">3.2</span>Create Category / Plan</a>
-
-      <a class="section-title">Reference Data</a>
-      <a href="#tail-s4-1"><span class="num">4.1</span>List Benefits</a>
-
-      <a class="section-title">Members</a>
-      <a href="#tail-s5-1"><span class="num">5.1</span>Download Template</a>
-      <a href="#tail-s5-2"><span class="num">5.2</span>Upload Member Excel</a>
-
-      <a class="section-title">Purchase Requests</a>
-      <a href="#tail-s6-1"><span class="num">6.1</span>Create PR</a>
-      <a href="#tail-s6-2"><span class="num">6.2</span>PR Status</a>
-      <a href="#tail-s6-3"><span class="num">6.3</span>Draft Contract PDF</a>
-      <a href="#tail-s6-4"><span class="num">6.4</span>Invoice PDF</a>
-      <a href="#tail-s6-5"><span class="num">6.5</span>Member Breakdown</a>
-
-      <a class="section-title">Endorsements</a>
-      <a href="#tail-s7-1"><span class="num">7.1</span>Create Endorsement</a>
-      <a href="#tail-s7-2"><span class="num">7.2</span>Download Template</a>
-      <a href="#tail-s7-3"><span class="num">7.3</span>Preview Excel</a>
-      <a href="#tail-s7-4"><span class="num">7.4</span>Apply Excel</a>
-
-      <a class="section-title">Workflow</a>
-      <a href="#tail-workflow">Lifecycle</a>
-      <a href="#tail-status-flow">Status Flow</a>
-      <a href="#tail-endpoint-ref">Endpoint Reference</a>
-    
-    </div>
-  </div>
-
+    <a class="section-title">Reference</a>
+    <a href="#workflow">Workflow Summary</a>
+    <a href="#status-flow">Status Flows</a>
+    <a href="#er-workflow">ER Workflow</a>
+    <a href="#invoice-flow">Invoice Settling</a>
+    <a href="#endpoint-ref">Endpoint Table</a>
   </nav>
 </aside>
 
@@ -1151,7 +1022,7 @@
 
   <!-- ── Hero ── -->
   <header class="hero">
-    <h1 id="sme-overview">SME Brokerage API V1 <span class="version-badge">v1.0</span></h1>
+    <h1>SME Brokerage API V1 <span class="version-badge">v1.0</span></h1>
     <p class="subtitle">KAF Life Insurance — Integration Documentation</p>
     <div class="base-url-block">
       <div class="base-url-label">Base URL</div>
@@ -1173,20 +1044,28 @@
 
     <!-- ── What's New ── -->
     <div class="callout">
+      <h3>What's New — December 7, 2026</h3>
+      <p><strong>OCR Processing Endpoint (2.1)</strong><br>
+      New endpoint <code>POST /sme/api/v2/ocr/process/</code> to extract structured data from document images (tax cards, commercial registers, quotations) via OCR before creating leads.</p>
+      <p><strong>Payment Frequency — Gross Premium Basis (5.1–5.2)</strong><br>
+      Payment frequency allowed options are now determined by <strong>gross premium</strong> instead of net premium. The <code>GET /payment-frequency/</code> response now returns <code>gross_premium</code>. Thresholds are unchanged: &lt; 150,000 EGP → annual only; 150,000–349,999 EGP → annual + semi-annual; ≥ 350,000 EGP → all three options.</p>
+      <p><strong>Medical Plan Minimum Validation (4.1)</strong><br>
+      Create Quotation now validates that each medical plan in the Excel file has at least <strong>5 employees</strong> assigned. Spouse and child members do <strong>not</strong> count toward this minimum — only <code>employee</code> member types.</p>
+
       <h3>What's New — April 28, 2026</h3>
-      <p><strong>Draft Contract Download Endpoint (8.1)</strong><br>
+      <p><strong>Draft Contract Download Endpoint (9.1)</strong><br>
       New endpoint <code>GET /purchase-requests/{id}/download-draft-contract/</code> to download the draft contract PDF. Available when status is <code>pending_issuance</code>, <code>pending_review</code>, <code>pending_signature</code>, <code>issued</code>, or <code>tpa_services_activated</code> and a draft contract has been generated. Returns the PDF with filename format <code>draft_contract_PR-{id}.pdf</code>.</p>
       
       <h3>What's New — March 31, 2026</h3>
-      <p><strong>Member Data Upload Endpoint (4.7)</strong><br>
+      <p><strong>Member Data Upload Endpoint (5.7)</strong><br>
       New endpoint <code>POST /purchase-requests/{id}/upload-member-data/</code> to upload Excel files with member data. The file is validated for National ID format, duplicate detection, Staff ID uniqueness, and mobile number format before updating member records.</p>
-      <p><strong>Member Validation Enhancement (3.6)</strong><br>
+      <p><strong>Member Validation Enhancement (4.6)</strong><br>
       The Update Members endpoint now applies the same validation rules as the dashboard: National ID format and DOB cross-check, duplicate detection, Staff ID validation with auto-suffixing, and mobile number format validation.</p>
-      <p><strong>KAF Policy Number Generation Fix (6.2)</strong><br>
+      <p><strong>KAF Policy Number Generation Fix (7.2)</strong><br>
       Fixed an issue where the KAF policy number wasn't being generated when submitting for issuance via the API. The policy number is now properly generated in format <code>SME{YEAR}1{6-digit counter}</code>.</p>
       <p><strong>API Response Field Additions</strong><br>
       Added missing fields to API responses: <code>kaf_policy_number</code>, <code>tpa_policy_number</code>, <code>payment_frequency</code>, and all 6 reimbursement bank fields.</p>
-      <p><strong>Payment Frequency Fix (6.2)</strong><br>
+      <p><strong>Payment Frequency Fix (7.2)</strong><br>
       Fixed payment_frequency being set on the wrong model during submit-issuance. It's now correctly updated on the quotation with the same business rules as the dashboard.</p>
       
       <h3>What's New — March 15, 2026</h3>
@@ -1194,9 +1073,9 @@
       The login response now returns a trimmed user object. Removed fields: <code>height</code>, <code>weight</code>, <code>bmi</code>, <code>birth_date</code>, <code>gender</code>, <code>phone_number</code>, <code>fcm_token</code>, <code>signed_up</code>, <code>lang</code>. The response now includes only essential brokerage fields: <code>id</code>, <code>first_name</code>, <code>last_name</code>, <code>email</code>, <code>is_broker</code>, <code>broker_fra_id</code>, <code>broker_status</code>, <code>broker_data_confirmed</code>, <code>assigned_sales</code>, <code>assigned_sales_email</code>, <code>is_sales</code>.</p>
       <p><strong>Purchase Request Response Cleanup</strong><br>
       All OCR/AI-related fields have been removed from purchase request responses: <code>*_is_ai_autofilled</code>, <code>*_ocr_data</code>, <code>*_ocr_*_token_count</code>, <code>*_ocr_cost</code>, <code>*_ocr_timestamp</code>, <code>*_ocr_auth_*</code> fields for both tax_card and commercial_registry. Responses now include only the cleaned data values.</p>
-      <p><strong>Excel Download Fixes (8.3, 8.9)</strong><br>
+      <p><strong>Excel Download Fixes (9.3, 9.9)</strong><br>
       Fixed corrupted binary responses for member downloads and invoice breakdown Excel files. Both endpoints now use proper <code>BytesIO</code> encoding with <code>Content-Transfer-Encoding: binary</code> headers for reliable file delivery.</p>
-      <p><strong>Endorsement Request Refactoring (9.4–9.8)</strong><br>
+      <p><strong>Endorsement Request Refactoring (10.4-10.8)</strong><br>
       Major ER endpoint restructuring:</p>
       <ul>
         <li><strong>9.4 Cancel ER</strong> — New endpoint <code>POST /endorsement-requests/{er_id}/cancel/</code> replaces the old Update ER endpoint. Cancels a <strong>draft</strong> ER (changes status from <code>draft</code> to <code>cancelled</code>). Returns full ER object.</li>
@@ -1209,14 +1088,14 @@
       The <code>determine_er_type()</code> method now correctly returns <code>addition</code> (not <code>mixed</code>) when an ER has zero items, ensuring proper type reset after removing all items.</p>
 
       <h3>What's New — March 12, 2026</h3>
-      <p><strong>Quotations - Company Name on E-card Field (3.1)</strong><br>
+      <p><strong>Quotations - Company Name on E-card Field (4.1)</strong><br>
       The Create Quotation endpoint now accepts an optional <code>company_name_on_ecard</code> field. This field specifies the company name as it should appear on the E-card and is required before submitting for issuance. If not provided during quotation creation, it must be set on the Lead or Purchase Request before issuance submission.</p>
       <h3>What's New — March 11, 2026</h3>
-      <p><strong>Policy Management - Members Section (8.1–8.4)</strong><br>
+      <p><strong>Policy Management - Members Section (9.1-9.4)</strong><br>
       New endpoints for managing policy members after TPA activation. Includes viewing active members, viewing all members (active and inactive), and exporting active members to Excel. All member endpoints require the policy status to be <code>tpa_services_activated</code>.</p>
-      <p><strong>Policy Management - Invoices Section (8.5–8.11)</strong><br>
+      <p><strong>Policy Management - Invoices Section (9.5-9.11)</strong><br>
       New endpoints for the Invoices section in Manage Policies. View all invoices or a single invoice (with <code>settlement_status</code>), download invoice PDF, download members premium breakdown Excel, submit a settlement (Settle flow with proof of payment upload), download proof of payment, and check invoice status. Invoices are accessible from <code>pending_issuance</code> status onward.</p>
-      <p><strong>Policy Management — Endorsement Requests Section (9.1–9.8)</strong><br>
+      <p><strong>Policy Management — Endorsement Requests Section (10.1-10.8)</strong><br>
       New set of endpoints for creating and managing Endorsement Requests (ERs). All endpoints require <code>purchase_request.status = tpa_services_activated</code>. Key features and validations:</p>
       <ul>
         <li><strong>9.1 List ERs</strong> — returns all ERs for a policy, newest first; optional <code>?status=</code> filter.</li>
@@ -1252,10 +1131,10 @@
     </div>
 
     <!-- ══════════ 1. AUTHENTICATION ══════════ -->
-    <h2 id="sme-auth">1. Authentication</h2>
+    <h2 id="auth">1. Authentication</h2>
     <p>All endpoints (except Login and Token Refresh) require a <strong>Bearer token</strong> in the <code>Authorization</code> header.</p>
 
-    <h3 id="sme-s1-1">1.1 Login</h3>
+    <h3 id="s1-1">1.1 Login</h3>
     <div class="endpoint"><span class="method method-post">POST</span> /auth/login/</div>
     <p>No auth header required.</p>
     <p><strong>Request Body (JSON):</strong></p>
@@ -1296,7 +1175,7 @@
       </tbody>
     </table>
 
-    <h3 id="sme-s1-2">1.2 Refresh Token</h3>
+    <h3 id="s1-2">1.2 Refresh Token</h3>
     <div class="endpoint"><span class="method method-post">POST</span> /auth/token/refresh/</div>
     <p>No auth header required.</p>
     <pre class="json">{ <span class="key">"refresh"</span>: <span class="str">"eyJ0eXAiOiJKV1..."</span> }</pre>
@@ -1304,11 +1183,35 @@
 
     <hr>
 
-    <!-- ══════════ 2. LEAD MANAGEMENT ══════════ -->
-    <h2 id="sme-leads">2. Lead Management</h2>
+    <!-- ══════════ 2. OCR PROCESSING ══════════ -->
+    <h2 id="ocr">2. OCR Processing</h2>
+    <p>The OCR endpoint extracts structured data from document images using AI. Use it to process tax cards, commercial registers, or quotations before creating leads — the extracted data can be used to populate lead fields automatically.</p>
+
+    <h3 id="s2-1">2.1 Process Document</h3>
+    <div class="endpoint"><span class="method method-post">POST</span> /sme/api/v2/ocr/process/</div>
+    <p><code>multipart/form-data</code> — note this endpoint uses the <strong>v2</strong> API path (<code>/sme/api/v2/</code>), not the v1 base URL.</p>
+    <p><strong>Form Fields:</strong></p>
+    <table>
+      <thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><code>file</code></td><td>file</td><td>Yes</td><td>Document image or PDF to process</td></tr>
+        <tr><td><code>document_type</code></td><td>string</td><td>Yes</td><td>Type of document being processed. One of: <code>tax_card</code>, <code>commercial_registry</code>, <code>quotation</code></td></tr>
+      </tbody>
+    </table>
+    <p><strong>Success:</strong> <code>200 OK</code> — returns the extracted structured data for the document.</p>
+    <p><strong>Errors:</strong></p>
+    <ul>
+      <li><code>400</code> — Missing file or unsupported document type</li>
+      <li><code>401</code> — Missing or invalid access token</li>
+    </ul>
+
+    <hr>
+
+    <!-- ══════════ 3. LEAD MANAGEMENT ══════════ -->
+    <h2 id="leads">3. Lead Management</h2>
     <p>A <strong>Lead</strong> represents a company/client. Leads store company information and required documents. Documents uploaded to a lead are <strong>automatically propagated</strong> to all associated quotations in <code>draft</code> or <code>Pending Client Approval</code> status.</p>
 
-    <h3 id="sme-s2-1">2.1 Create Lead (with optional docs)</h3>
+    <h3 id="s3-1">3.1 Create Lead (with optional docs)</h3>
     <div class="endpoint"><span class="method method-post">POST</span> /leads/</div>
     <p><code>multipart/form-data</code></p>
     <p><strong>Required Fields:</strong></p>
@@ -1332,6 +1235,7 @@
         <tr><td><code>contact_person_title</code></td><td>string</td><td>Contact person title</td></tr>
         <tr><td><code>contact_person_mobile</code></td><td>string</td><td>11-digit Egyptian mobile number</td></tr>
         <tr><td><code>contact_person_email</code></td><td>string</td><td>Contact email address</td></tr>
+        <tr><td><code>sector</code></td><td>string</td><td>Company sector. One of: <code>banking_financial_services</code>, <code>insurance</code>, <code>healthcare_pharmaceuticals</code>, <code>manufacturing_industrial</code>, <code>construction_real_estate</code>, <code>oil_gas_energy</code>, <code>telecom_it</code>, <code>retail_fmcg</code>, <code>hospitality_tourism</code>, <code>transportation_logistics</code>, <code>education</code>, <code>agriculture_food</code>, <code>media_advertising</code>, <code>professional_services</code>, <code>government_public</code>, <code>other</code></td></tr>
         <tr><td><code>tax_id_document</code></td><td>file</td><td>Tax ID document (PDF)</td></tr>
         <tr><td><code>commercial_registry_document</code></td><td>file</td><td>Commercial Registry document (PDF)</td></tr>
         <tr><td><code>kyc_document</code></td><td>file</td><td>KYC document (PDF)</td></tr>
@@ -1345,19 +1249,19 @@
       <li><code>401</code> — Missing or invalid access token.</li>
     </ul>
 
-    <h3 id="sme-s2-2">2.2 List Leads</h3>
+    <h3 id="s3-2">3.2 List Leads</h3>
     <div class="endpoint"><span class="method method-get">GET</span> /leads/</div>
     <p>Returns a paginated list of leads belonging to the authenticated broker. Ordered by newest first.</p>
 
-    <h3 id="sme-s2-3">2.3 Get Lead Details</h3>
+    <h3 id="s3-3">3.3 Get Lead Details</h3>
     <div class="endpoint"><span class="method method-get">GET</span> /leads/{lead_id}/</div>
     <p>Returns the complete lead object with all fields and document URLs.</p>
 
-    <h3 id="sme-s2-4">2.4 Update Lead</h3>
+    <h3 id="s3-4">3.4 Update Lead</h3>
     <div class="endpoint"><span class="method method-patch">PATCH</span> /leads/{lead_id}/</div>
-    <p><code>application/json</code> — Include only the fields you want to update.</p>
+    <p><code>application/json</code> — Include only the fields you want to update, including <code>sector</code> (see 2.1 for allowed values).</p>
 
-    <h3 id="sme-s2-5">2.5 Get Lead Document Status</h3>
+    <h3 id="s3-5">3.5 Get Lead Document Status</h3>
     <div class="endpoint"><span class="method method-get">GET</span> /leads/{lead_id}/documents/</div>
     <pre class="json">{
   <span class="key">"lead_id"</span>: <span class="num">1</span>,
@@ -1371,7 +1275,7 @@
 }</pre>
     <p>All 4 documents are required before any quotation for this lead can be submitted for issuance.</p>
 
-    <h3 id="sme-s2-6">2.6 Upload/Get Tax ID Document</h3>
+    <h3 id="s3-6">3.6 Upload/Get Tax ID Document</h3>
     <div class="endpoint"><span class="method method-get">GET</span> <span class="method method-post">POST</span> /leads/{lead_id}/upload-tax-id/</div>
     <p><strong>GET:</strong> Retrieve Tax ID document if uploaded.</p>
     <ul>
@@ -1385,7 +1289,7 @@
       <li><strong>Success:</strong> <code>200 OK</code></li>
     </ul>
 
-    <h3 id="sme-s2-7">2.7 Upload/Get Commercial Registry</h3>
+    <h3 id="s3-7">3.7 Upload/Get Commercial Registry</h3>
     <div class="endpoint"><span class="method method-get">GET</span> <span class="method method-post">POST</span> /leads/{lead_id}/upload-commercial-registry/</div>
     <p><strong>GET:</strong> Retrieve Commercial Registry document if uploaded.</p>
     <ul>
@@ -1399,7 +1303,7 @@
       <li><strong>Success:</strong> <code>200 OK</code></li>
     </ul>
 
-    <h3 id="sme-s2-8">2.8 Upload/Get KYC Document</h3>
+    <h3 id="s3-8">3.8 Upload/Get KYC Document</h3>
     <div class="endpoint"><span class="method method-get">GET</span> <span class="method method-post">POST</span> /leads/{lead_id}/upload-kyc/</div>
     <p><strong>GET:</strong> Retrieve KYC document if uploaded.</p>
     <ul>
@@ -1413,7 +1317,7 @@
       <li><strong>Success:</strong> <code>200 OK</code></li>
     </ul>
 
-    <h3 id="sme-s2-9">2.9 Upload/Get Broker of Record</h3>
+    <h3 id="s3-9">3.9 Upload/Get Broker of Record</h3>
     <div class="endpoint"><span class="method method-get">GET</span> <span class="method method-post">POST</span> /leads/{lead_id}/upload-broker-of-record/</div>
     <p><strong>GET:</strong> Retrieve Broker of Record document if uploaded.</p>
     <ul>
@@ -1430,11 +1334,11 @@
 
     <hr>
 
-    <!-- ══════════ 3. QUOTATIONS ══════════ -->
-    <h2 id="sme-quotations">3. Quotations</h2>
+    <!-- ══════════ 4. QUOTATIONS ══════════ -->
+    <h2 id="quotations">4. Quotations</h2>
     <p>Quotations are created from a Lead with an Excel file containing member data. A premium calculation is automatically generated. The quotation starts in <strong>draft</strong> status.</p>
 
-    <h3 id="sme-s3-1">3.1 Create Quotation (Draft)</h3>
+    <h3 id="s4-1">4.1 Create Quotation (Draft)</h3>
     <div class="endpoint"><span class="method method-post">POST</span> /purchase-requests/</div>
     <p><code>multipart/form-data</code></p>
     <table>
@@ -1462,9 +1366,12 @@
         <tr><td>Phone Number</td><td>No</td><td>11-digit mobile number (can be filled later)</td></tr>
       </tbody>
     </table>
+    <div class="callout">
+      <strong>Medical Plan Minimum:</strong> Each medical plan (Medical Category) that appears in the Excel file must have <strong>at least 5 employees</strong> assigned to it. Only members with Member Type <code>employee</code> count toward this minimum — <code>spouse</code> and <code>child</code> members are <strong>not</strong> counted.
+    </div>
     <p><strong>What happens on creation:</strong></p>
     <ol>
-      <li>Excel is parsed and validated (names, DOBs, categories, member types, age limits).</li>
+      <li>Excel is parsed and validated (names, DOBs, categories, member types, age limits, per-plan employee minimum).</li>
       <li>Premiums are calculated based on category age ranges effective at the inception date.</li>
       <li>A quotation is created with all members and premium totals.</li>
       <li>The quotation starts in <code>draft</code> status with <code>payment_frequency</code> defaulting to <code>annual</code>.</li>
@@ -1487,6 +1394,7 @@
         <tr><td><code>Missing required columns: Name, Date of Birth, ...</code></td><td>Required columns not in header</td></tr>
         <tr><td><code>Excel file has no member data rows</code></td><td>Header exists but no data rows</td></tr>
         <tr><td><code>Minimum 5 members required</code></td><td>Fewer than 5 data rows</td></tr>
+        <tr><td><code>Medical plan "{name}" must have at least 5 employees</code></td><td>A medical plan has fewer than 5 employees assigned. Spouse/child members do not count toward this minimum</td></tr>
         <tr><td><code>Maximum 300 members allowed per purchase request</code></td><td>Too many rows</td></tr>
         <tr><td><code>Row N: Name is required</code></td><td>Empty name in a data row</td></tr>
         <tr><td><code>Row N: Date of Birth is required</code></td><td>Missing DOB</td></tr>
@@ -1508,7 +1416,7 @@
       <li><code>404</code> — <code>Lead not found or does not belong to you</code>.</li>
     </ul>
 
-    <h3 id="sme-s3-2">3.2 List Quotations</h3>
+    <h3 id="s4-2">4.2 List Quotations</h3>
     <div class="endpoint"><span class="method method-get">GET</span> /purchase-requests/</div>
     <p><strong>Query Parameters (optional):</strong></p>
     <ul>
@@ -1525,7 +1433,7 @@
       <li><code>Pending</code> — No white or black listing status has been set yet.</li>
     </ul>
 
-    <h3 id="sme-s3-3">3.3 Get / Update Quotation Details</h3>
+    <h3 id="s4-3">4.3 Get / Update Quotation Details</h3>
     <div class="endpoint"><span class="method method-get">GET</span> <span class="method method-patch">PATCH</span> /purchase-requests/{id}/</div>
     <p><strong>GET</strong> returns the complete quotation object including all member details.</p>
     <p>The object returned by <strong>GET</strong> and <strong>PATCH</strong> includes the read-only <code>listingStatus</code> field. Its value is <code>White</code>, <code>Black</code>, or <code>Pending</code> when no listing status has been set yet.</p>
@@ -1537,7 +1445,7 @@
       <li><code>contact_person_name</code>, <code>contact_person_title</code>, <code>contact_person_mobile</code>, <code>contact_person_email</code></li>
     </ul>
 
-    <h3 id="sme-s3-4">3.4 Get Quotation Document Status</h3>
+    <h3 id="s4-4">4.4 Get Quotation Document Status</h3>
     <div class="endpoint"><span class="method method-get">GET</span> /purchase-requests/{id}/documents/</div>
     <pre class="json">{
   <span class="key">"purchase_request_id"</span>: <span class="num">1</span>,
@@ -1565,7 +1473,7 @@
   }
 }</pre>
 
-    <h3 id="sme-s3-5">3.5 Get Members</h3>
+    <h3 id="s4-5">4.5 Get Members</h3>
     <div class="endpoint"><span class="method method-get">GET</span> /purchase-requests/{id}/members/</div>
     <pre class="json">{
   <span class="key">"purchase_request_id"</span>: <span class="num">1</span>,
@@ -1593,7 +1501,7 @@
 }</pre>
     <p>Empty strings for <code>national_id</code>, <code>staff_id</code>, or <code>mobile_number</code> indicate data that still needs to be provided before issuance.</p>
 
-    <h3 id="sme-s3-6">3.6 Update Members</h3>
+    <h3 id="s4-6">4.6 Update Members</h3>
     <div class="endpoint"><span class="method method-patch">PATCH</span> /purchase-requests/{id}/members/</div>
     <p><code>application/json</code> — Only 3 fields can be updated: <code>national_id</code>, <code>staff_id</code>, <code>mobile_number</code>.</p>
     <pre class="json">{
@@ -1614,7 +1522,7 @@
     </ul>
     <p><strong>Success:</strong> <code>200 OK</code> — <code>{"message": "Successfully updated 2 members", "updated_count": 2}</code></p>
 
-    <h3 id="sme-s3-7">3.7 First Premium Breakdown</h3>
+    <h3 id="s4-7">4.7 First Premium Breakdown</h3>
     <div class="endpoint"><span class="method method-get">GET</span> /purchase-requests/{id}/first-premium-breakdown/</div>
     <p>Retrieve the regulatory-fee breakdown for a quotation, divided by the current payment frequency.</p>
     <pre class="json">{
@@ -1660,20 +1568,20 @@
 
     <hr>
 
-    <!-- ══════════ 4. PAYMENT & REIMBURSEMENT ══════════ -->
-    <h2 id="sme-payment">4. Payment &amp; Reimbursement</h2>
+    <!-- ══════════ 5. PAYMENT & REIMBURSEMENT ══════════ -->
+    <h2 id="payment">5. Payment &amp; Reimbursement</h2>
 
-    <h3 id="sme-s4-1">4.1 Get Payment Frequency</h3>
+    <h3 id="s5-1">5.1 Get Payment Frequency</h3>
     <div class="endpoint"><span class="method method-get">GET</span> /purchase-requests/{id}/payment-frequency/</div>
     <pre class="json">{
   <span class="key">"purchase_request_id"</span>: <span class="num">1</span>,
   <span class="key">"current_payment_frequency"</span>: <span class="str">"annual"</span>,
-  <span class="key">"net_premium"</span>: <span class="str">"250000.00"</span>,
+  <span class="key">"gross_premium"</span>: <span class="str">"250000.00"</span>,
   <span class="key">"allowed_options"</span>: [<span class="str">"annual"</span>, <span class="str">"semi_annual"</span>]
 }</pre>
-    <p><strong>Allowed options based on net premium:</strong></p>
+    <p><strong>Allowed options based on gross premium:</strong></p>
     <table>
-      <thead><tr><th>Net Premium Range</th><th>Allowed Options</th></tr></thead>
+      <thead><tr><th>Gross Premium Range</th><th>Allowed Options</th></tr></thead>
       <tbody>
         <tr><td>&lt; 150,000 EGP</td><td><code>["annual"]</code> only</td></tr>
         <tr><td>150,000 – 349,999 EGP</td><td><code>["annual", "semi_annual"]</code></td></tr>
@@ -1681,22 +1589,22 @@
       </tbody>
     </table>
 
-    <h3 id="sme-s4-2">4.2 Update Payment Frequency</h3>
+    <h3 id="s5-2">5.2 Update Payment Frequency</h3>
     <div class="endpoint"><span class="method method-patch">PATCH</span> /purchase-requests/{id}/payment-frequency/</div>
     <p>Editable during <code>draft</code> and <code>Pending Client Approval</code> only.</p>
     <pre class="json">{ <span class="key">"payment_frequency"</span>: <span class="str">"semi_annual"</span> }</pre>
 
-    <h3 id="sme-s4-3">4.3 Get Reimbursement</h3>
+    <h3 id="s5-3">5.3 Get Reimbursement</h3>
     <div class="endpoint"><span class="method method-get">GET</span> /purchase-requests/{id}/reimbursement/</div>
     <p>Returns current reimbursement type and bank fields. Available for any status (read-only).</p>
 
-    <h3 id="sme-s4-4">4.4 Set Reimbursement (Employee)</h3>
+    <h3 id="s5-4">5.4 Set Reimbursement (Employee)</h3>
     <div class="endpoint"><span class="method method-patch">PATCH</span> /purchase-requests/{id}/reimbursement/</div>
     <p>Editable during <code>draft</code> and <code>Pending Client Approval</code> only.</p>
     <pre class="json">{ <span class="key">"reimbursement_type"</span>: <span class="str">"employee"</span> }</pre>
     <p>No bank details needed. If previously set, bank fields are cleared.</p>
 
-    <h3 id="sme-s4-5">4.5 Set Reimbursement (Company)</h3>
+    <h3 id="s5-5">5.5 Set Reimbursement (Company)</h3>
     <div class="endpoint"><span class="method method-patch">PATCH</span> /purchase-requests/{id}/reimbursement/</div>
     <p>All 6 bank fields are required when type is <code>company</code>:</p>
     <pre class="json">{
@@ -1709,7 +1617,7 @@
   <span class="key">"reimbursement_iban"</span>: <span class="str">"EG123456789012345678901234"</span>
 }</pre>
 
-    <h3 id="sme-s4-6">4.6 Get/Set Pool (Optional)</h3>
+    <h3 id="s5-6">5.6 Get/Set Pool (Optional)</h3>
     <div class="endpoint"><span class="method method-get">GET</span> /purchase-requests/{id}/pool/</div>
     <div class="endpoint"><span class="method method-patch">PATCH</span> /purchase-requests/{id}/pool/</div>
     <p>The <strong>pool</strong> (side pool) is an optional one-time amount added to the <strong>first premium payment only</strong>. It is <strong>NOT</strong> divided by payment frequency. Defaults to <code>0</code> if not set or cleared.</p>
@@ -1740,11 +1648,11 @@
 
     <hr>
 
-    <!-- ══════════ 5. DOCUMENT UPLOADS ══════════ -->
-    <h2 id="sme-uploads">5. Document Uploads</h2>
+    <!-- ══════════ 6. DOCUMENT UPLOADS ══════════ -->
+    <h2 id="uploads">6. Document Uploads</h2>
     <p>All uploads are allowed during <strong>draft</strong> and <strong>Pending Client Approval</strong> status.</p>
 
-    <h3 id="sme-s5-1">5.1 Upload Signed Document</h3>
+    <h3 id="s6-1">6.1 Upload Signed Document</h3>
     <div class="endpoint"><span class="method method-post">POST</span> /purchase-requests/{id}/upload-signed-document/</div>
     <ul>
       <li><strong>Field:</strong> <code>signed_pdf</code> (file, required, PDF only)</li>
@@ -1756,10 +1664,10 @@
 
     <hr>
 
-    <!-- ══════════ 6. STATUS TRANSITIONS ══════════ -->
-    <h2 id="sme-transitions">6. Status Transitions</h2>
+    <!-- ══════════ 7. STATUS TRANSITIONS ══════════ -->
+    <h2 id="transitions">7. Status Transitions</h2>
 
-    <h3 id="sme-s6-1">6.1 Submit for Approval (Draft → Pending Client Approval)</h3>
+    <h3 id="s7-1">7.1 Submit for Approval (Draft → Pending Client Approval)</h3>
     <div class="endpoint"><span class="method method-post">POST</span> /purchase-requests/{id}/submit-for-approval/</div>
     <p><strong>Optional body (JSON):</strong></p>
     <pre class="json">{ <span class="key">"inception_date"</span>: <span class="str">"2026-03-01"</span> }</pre>
@@ -1775,7 +1683,7 @@
       <li>Document uploads, payment frequency, and reimbursement can still be changed.</li>
     </ul>
 
-    <h3 id="sme-s6-2">6.2 Submit for Issuance (Pending Client Approval → Pending Issuance)</h3>
+    <h3 id="s7-2">7.2 Submit for Issuance (Pending Client Approval → Pending Issuance)</h3>
     <div class="endpoint"><span class="method method-post">POST</span> /purchase-requests/{id}/submit-issuance/</div>
     <p><strong>No request body required.</strong> Validates ALL prerequisites at once and returns every blocker found.</p>
     <p><strong>Prerequisites (ALL must be met):</strong></p>
@@ -1784,7 +1692,8 @@
       <li>Quotation must be associated with a lead.</li>
       <li><strong>Required fields</strong> must be filled (on either the lead or the quotation):
         <code>signature_name_ar</code>, <code>signature_title_ar</code>, <code>company_address_ar</code>,
-        <code>contact_person_name</code>, <code>contact_person_title</code>, <code>contact_person_mobile</code>, <code>contact_person_email</code></li>
+        <code>contact_person_name</code>, <code>contact_person_title</code>, <code>contact_person_mobile</code>, <code>contact_person_email</code>,
+        and <code>sector</code> (on the lead)</li>
       <li><strong>All 4 lead documents</strong> uploaded (Tax ID, Commercial Registry, KYC, Broker of Record).</li>
       <li><strong>Signed document</strong> uploaded to the quotation.</li>
       <li><strong>Reimbursement</strong> configured (type set; if <code>company</code>, all 6 bank fields filled).</li>
@@ -1823,8 +1732,8 @@
 
     <hr>
 
-    <!-- ══════════ 9. ENDORSEMENT REQUESTS ══════════ -->
-    <h2 id="sme-endorsement-requests">9. Endorsement Requests</h2>
+    <!-- ══════════ 10. ENDORSEMENT REQUESTS ══════════ -->
+    <h2 id="endorsement-requests">10. Endorsement Requests</h2>
     <div class="callout">
       <strong>Accessible only when <code>purchase_request.status = tpa_services_activated</code>.</strong><br>
       All endpoints enforce: (1) Ownership — <code>purchase_request.broker</code> must be the authenticated user. (2) Status — policy must be <code>tpa_services_activated</code>.<br>
@@ -1844,7 +1753,7 @@
       </ol>
     </div>
 
-    <h3 id="sme-s9-1">9.1 List Endorsement Requests</h3>
+    <h3 id="s10-1">10.1 List Endorsement Requests</h3>
     <div class="endpoint"><span class="method method-get">GET</span> /policies/{purchase_request_id}/endorsement-requests/</div>
     <p>Returns all ERs for a policy, ordered newest first.</p>
     <p><strong>Query Parameters:</strong> <code>status</code> (optional) — filter by ER status: <code>draft</code>, <code>pending</code>, <code>approved</code>, <code>partially_approved</code>, <code>rejected</code>, <code>cancelled</code></p>
@@ -1873,7 +1782,7 @@
       <li><code>403</code> — Policy exists but TPA services are not activated. Message includes current status</li>
     </ul>
 
-    <h3 id="sme-s9-2">9.2 Create Endorsement Request</h3>
+    <h3 id="s10-2">10.2 Create Endorsement Request</h3>
     <div class="endpoint"><span class="method method-post">POST</span> /policies/{purchase_request_id}/endorsement-requests/</div>
     <p>Creates a new draft ER. Blocked if an open unfinished ER already exists.</p>
     <p><strong>Request Body (JSON):</strong></p>
@@ -1916,7 +1825,7 @@
     </ul>
     <p class="note"><strong>Open ER Gate:</strong> Blocked if any ER with status <code>draft</code>, <code>pending</code>, or <code>partially_approved</code> exists. Exception: <code>partially_approved</code> with all items finalized (zero in <code>pending</code> approval) is allowed through.</p>
 
-    <h3 id="sme-s9-3">9.3 Get Endorsement Request Details</h3>
+    <h3 id="s10-3">10.3 Get Endorsement Request Details</h3>
     <div class="endpoint"><span class="method method-get">GET</span> /endorsement-requests/{er_id}/</div>
     <p>Returns full ER details with all nested items.</p>
     <p><strong>Success Response (200 OK):</strong></p>
@@ -1960,7 +1869,7 @@
     <p><strong>Error Responses:</strong></p>
     <ul><li><code>404</code> — ER not found or does not belong to you</li></ul>
 
-    <h3 id="sme-s9-4">9.4 Cancel Endorsement Request</h3>
+    <h3 id="s10-4">10.4 Cancel Endorsement Request</h3>
     <div class="endpoint"><span class="method method-post">POST</span> /endorsement-requests/{er_id}/cancel/</div>
     <p>Cancel a <strong>draft</strong> endorsement request. Changes status from <code>draft</code> to <code>cancelled</code>. Only available while the ER is still in <code>draft</code> status — once submitted (<code>pending</code>), the broker cannot cancel.</p>
     <p><strong>Success Response (200 OK):</strong> Returns full ER object with <code>status='cancelled'</code>.</p>
@@ -1969,7 +1878,7 @@
       <li><code>404</code> — ER not found, not in <code>draft</code> status, or does not belong to you</li>
     </ul>
 
-    <h3 id="sme-s9-5">9.5 Add Item to Endorsement Request</h3>
+    <h3 id="s10-5">10.5 Add Item to Endorsement Request</h3>
     <div class="endpoint"><span class="method method-post">POST</span> /endorsement-requests/{er_id}/items/</div>
     <p>Adds a single item to a draft ER. Supports <code>addition</code>, <code>deletion</code>, and <code>update</code> action types. Accepts JSON or <code>multipart/form-data</code> (required when attaching a document).</p>
     <p>After every item is added, the ER's <code>er_type</code> is auto-recalculated (<code>addition</code> / <code>deletion</code> / <code>update</code> / <code>mixed</code>).</p>
@@ -1996,10 +1905,12 @@
   },
   <span class="key">"effective_date"</span>: <span class="str">"2026-04-01"</span>
 }</pre>
-    <p class="note">Data stored as-is. Deep validation (NID, duplicates, staff IDs, document rules, <strong>effective-date range</strong>, and <strong>life/medical category plan restrictions</strong>) runs on <strong>submit</strong>, not at item creation. See the <a href="#sme-endorsement-requests">Endorsement Request Business Rules</a> for details.</p>
+    <p class="note">Data stored as-is. Deep validation (NID, duplicates, staff IDs, document rules, <strong>effective-date range</strong>, and <strong>life/medical category plan restrictions</strong>) runs on <strong>submit</strong>, not at item creation. See the <a href="#endorsement-requests">Endorsement Request Business Rules</a> for details.</p>
     <p class="note"><strong>Category fields:</strong> <code>medical_category_id</code> and <code>life_category_id</code> accept either integer IDs or category name strings (e.g. <code>"K100"</code>, <code>"100"</code>). Names are resolved to IDs automatically.</p>
     <p class="note"><strong>Life category normalisation (enforced at creation):</strong> if <code>member_type</code> is <code>spouse</code> or <code>child</code>, any supplied <code>life_category_id</code> is stripped to <code>null</code> before storage.</p>
     <p class="note"><strong>Bank details (employee-reimbursement policies only):</strong> the optional <code>bank_details</code> object inside <code>temp_member_data</code> may carry a member's bank info so that reimbursements are paid directly to them. The object is fully optional, but if <strong>any</strong> field is provided then <code>bank_name</code>, <code>beneficiary_name</code>, and <code>account_number</code> all become required (<code>iban</code> stays optional). <code>bank_name</code> must be one of the 45 supported Egyptian banks in the format <code>"&lt;Arabic Name&gt; - &lt;Abbreviation&gt;"</code> (e.g. <code>"البنك الأهلي المصري - NBE"</code>). For policies where <code>reimbursement_type = "company"</code>, any submitted <code>bank_details</code> is silently dropped server-side. The Excel export template (<code>GET /endorsement-requests/{er_id}/export-template/</code>) automatically appends <code>Bank Name</code>, <code>Beneficiary Name</code>, <code>Account No.</code>, and <code>IBAN</code> columns for employee-reimbursement policies, with the <code>Bank Name</code> column rendered as a dropdown sourced from a hidden <code>BankOptions</code> sheet. The matching <code>POST /endorsement-requests/{er_id}/import/</code> endpoint reads those same columns back into each addition's <code>bank_details</code>.</p>
+    <p class="note"><strong>Re-addition (SME medical only):</strong> if the National ID (Egyptian or non-Egyptian, compared using the member's <code>country</code>) belongs to a previously deleted member of this policy and no active member has it, the server flags the item as a re-addition (<code>temp_member_data.is_readdition = true</code>, set by the server; any client-sent value is ignored) and sets <code>required_document_type</code> to <code>"Rehiring Document"</code>. The rehiring document must be uploaded (multipart <code>document</code> field) before submit. A re-addition is processed as a normal addition: it creates a new active member (name/DOB may differ from the old record, which stays inactive) and is sent to FRA/Core as a normal addition. Excel imports flag such rows the same way. Group Life and Tailored policies are not flagged (Tailored uses Reactivation).</p>
+    <p class="note"><strong>Check re-addition:</strong> <code>GET /policies/{purchase_request_id}/check-reactivation/?national_id=...&amp;country=Egypt</code> (<code>country</code> optional, defaults to Egypt; non-Egyptian IDs are compared ignoring case, spaces and dashes). On SME medical returns <code>{"is_reactivation": false, "is_readdition": true, "requires_document": true, "required_document_type": "Rehiring Document", "previous_member_id", "previous_name"}</code> when the ID belongs to a deleted member and no active one; otherwise <code>{"is_reactivation": false}</code>. On Tailored returns the reactivation payload.</p>
 
     <p><strong>Deletion item:</strong></p>
     <pre class="json">{
@@ -2043,7 +1954,7 @@
       <li><code>404</code> — ER not found, policy_member not found or not active</li>
     </ul>
 
-    <h3 id="sme-s9-6a">9.6 Export ER Template (Excel)</h3>
+    <h3 id="s10-6a">10.6 Export ER Template (Excel)</h3>
     <div class="endpoint"><span class="method method-get">GET</span> /endorsement-requests/{er_id}/export-template/</div>
     <p>Download an Excel template pre-populated with all active policy members. The broker edits this file offline — adds new rows for additions, changes Name or Phone on existing rows for updates — then re-imports it via the import endpoint.</p>
     <p><strong>Template columns:</strong> Name, Date of Birth, Country, Medical Category, Life Category, Member Type, National ID, Staff ID, Phone, Effective Date</p>
@@ -2058,7 +1969,7 @@
       <li><code>404</code> — ER not found, not in <code>draft</code> status, or does not belong to you</li>
     </ul>
 
-    <h3 id="sme-s9-6b">9.6 Import ER Excel</h3>
+    <h3 id="s10-6b">10.6 Import ER Excel</h3>
     <div class="endpoint"><span class="method method-post">POST</span> /endorsement-requests/{er_id}/import/</div>
     <p>Import a filled Excel template to bulk-create ER items. Mirrors the frontend import logic:</p>
     <ul>
@@ -2089,7 +2000,7 @@
       <li><code>404</code> — ER not found, not in <code>draft</code> status, or does not belong to you</li>
     </ul>
 
-    <h3 id="sme-s9-7">9.7 Remove Item from Endorsement Request</h3>
+    <h3 id="s10-7">10.7 Remove Item from Endorsement Request</h3>
     <div class="endpoint"><span class="method method-delete">DELETE</span> /endorsement-requests/{er_id}/items/{item_id}/</div>
     <p>Removes an item from a draft ER. Returns the updated ER object. When all items are removed, <code>er_type</code> resets to <code>addition</code>.</p>
     <p><strong>Success Response (200 OK):</strong> Returns full updated ER object.</p>
@@ -2098,7 +2009,7 @@
       <li><code>404</code> — Item not found, ER not in draft, or does not belong to you</li>
     </ul>
 
-    <h3 id="sme-s9-8">9.8 Submit Endorsement Request</h3>
+    <h3 id="s10-8">10.8 Submit Endorsement Request</h3>
     <div class="endpoint"><span class="method method-post">POST</span> /endorsement-requests/{er_id}/submit/</div>
     <p>Submits a draft ER for operations team review. Runs full validation before changing status to <code>pending</code>.</p>
     <p><strong>Validation Gates (in order):</strong></p>
@@ -2126,6 +2037,7 @@
           <li>Update item with <code>name</code> change → National ID document required</li>
         </ul>
       </li>
+      <li><strong>Re-addition (SME medical only, regardless of the 30-day window):</strong> an addition flagged <code>is_readdition</code> requires a <strong>Rehiring Document</strong>. It replaces the spouse/child document rules above for that item.</li>
     </ol>
     <p class="note"><strong>Backend changes:</strong> <code>validate_effective_date_for_er()</code> now uses a 30-day portal backdate (<code>ER_MAX_BACKDATE_DAYS = 30</code>) while keeping the 90-day admin warning threshold (see <code>endorsement_validation_service.py:23-129</code>). <code>validate_er_additions()</code> now enforces the life category plan restriction (see <code>endorsement_validation_service.py:432-497</code>).</p>
     <p><strong>On success:</strong> <code>status → pending</code>, <code>submitted_at = now()</code>, GlobeMed alteration email sent.</p>
@@ -2140,7 +2052,7 @@
     <hr>
 
     <!-- ══════════ WORKFLOW ══════════ -->
-    <h2 id="sme-workflow">Workflow Summary</h2>
+    <h2 id="workflow">Workflow Summary</h2>
     <p>Complete journey from onboarding a client to managing their active policy.</p>
 
     <h3>Phase 1 — Quotation &amp; Issuance</h3>
@@ -2152,37 +2064,37 @@
       <div class="flow-v-gap"></div>
       <div class="flow-v-row">
         <span class="fn fn-blue">Create Lead</span>
-        <span class="fn-label">company info + optional document uploads at creation (2.1)</span>
+        <span class="fn-label">company info + optional document uploads at creation (3.1)</span>
       </div>
       <div class="flow-v-gap"></div>
       <div class="flow-v-row">
         <span class="fn fn-blue">Upload 4 Documents</span>
-        <span class="fn-label">Tax ID · Commercial Registry · KYC · Broker of Record — all required (2.6–2.9)</span>
+        <span class="fn-label">Tax ID · Commercial Registry · KYC · Broker of Record — all required (3.6-3.9)</span>
       </div>
       <div class="flow-v-gap"></div>
       <div class="flow-v-row">
         <span class="fn fn-yellow">Create Quotation</span>
-        <span class="fn-label">Excel members file + inception_date → status: <strong>draft</strong> (3.1)</span>
+        <span class="fn-label">Excel members file + inception_date → status: <strong>draft</strong> (4.1)</span>
       </div>
       <div class="flow-v-gap"></div>
       <div class="flow-v-row">
         <span class="fn fn-grey">Configure</span>
-        <span class="fn-label">payment frequency (4.2) · reimbursement (4.4–4.5) · pool (4.6) · member NID/staff/phone (3.6)</span>
+        <span class="fn-label">payment frequency (5.2) · reimbursement (5.4-5.5) · pool (5.6) · member NID/staff/phone (4.6)</span>
       </div>
       <div class="flow-v-gap"></div>
       <div class="flow-v-row">
         <span class="fn fn-grey">Upload Signed Document</span>
-        <span class="fn-label">signed PDF required before issuance (5.1)</span>
+        <span class="fn-label">signed PDF required before issuance (6.1)</span>
       </div>
       <div class="flow-v-gap"></div>
       <div class="flow-v-row">
         <span class="fn fn-yellow">Submit for Approval</span>
-        <span class="fn-label">→ status: <strong>Pending Client Approval</strong> (6.1) — docs/members still editable</span>
+        <span class="fn-label">→ status: <strong>Pending Client Approval</strong> (7.1) — docs/members still editable</span>
       </div>
       <div class="flow-v-gap"></div>
       <div class="flow-v-row">
         <span class="fn fn-yellow">Submit for Issuance</span>
-        <span class="fn-label">→ status: <strong>pending_issuance</strong> (6.2) — validates all prerequisites</span>
+        <span class="fn-label">→ status: <strong>pending_issuance</strong> (7.2) — validates all prerequisites</span>
       </div>
       <div class="flow-v-gap"></div>
       <div class="flow-v-row">
@@ -2195,25 +2107,25 @@
       <li><strong>Login</strong> (1.1)
         <small>POST /auth/login/ · Refresh expired tokens at /auth/token/refresh/ without re-login</small>
       </li>
-      <li><strong>Create Lead</strong> (2.1)
+      <li><strong>Create Lead</strong> (3.1)
         <small>POST /leads/ · Optionally attach all 4 documents in the same multipart request to save round trips</small>
       </li>
-      <li><strong>Upload all 4 lead documents</strong> (2.6–2.9) — required before issuance
+      <li><strong>Upload all 4 lead documents</strong> (3.6-3.9) — required before issuance
         <small>Tax ID · Commercial Registry · KYC · Broker of Record (PDF only) · Documents auto-propagate to all draft quotations</small>
       </li>
-      <li><strong>Create Quotation</strong> (3.1) with Excel members file + inception_date
+      <li><strong>Create Quotation</strong> (4.1) with Excel members file + inception_date
         <small>POST /purchase-requests/ · Premium auto-calculated at creation · Status starts as <code>draft</code></small>
       </li>
-      <li><strong>Configure quotation</strong> (4.1–4.6)
+      <li><strong>Configure quotation</strong> (5.1-5.6)
         <small>Set payment frequency · Set reimbursement type (employee or company with bank details) · Set optional pool amount · Fill in member NID / staff_id / mobile_number</small>
       </li>
-      <li><strong>Upload signed document</strong> (5.1) — required PDF
+      <li><strong>Upload signed document</strong> (6.1) — required PDF
         <small>POST /purchase-requests/{id}/upload-signed-document/ · Re-upload replaces previous file</small>
       </li>
-      <li><strong>Submit for Approval</strong> (6.1) → <code>Pending Client Approval</code>
+      <li><strong>Submit for Approval</strong> (7.1) → <code>Pending Client Approval</code>
         <small>Documents and member NID/staff/phone still editable at this stage</small>
       </li>
-      <li><strong>Submit for Issuance</strong> (6.2) → <code>pending_issuance</code>
+      <li><strong>Submit for Issuance</strong> (7.2) → <code>pending_issuance</code>
         <small>All members must have NID + staff_id + mobile · Signed doc must exist · Reimbursement must be set · company_name_on_ecard must be set</small>
       </li>
     </ol>
@@ -2240,11 +2152,11 @@
 
     <hr>
 
-    <!-- ══════════ 8. POLICY MANAGEMENT ══════════ -->
-    <h2 id="sme-policy-mgmt">8. Policy Management</h2>
+    <!-- ══════════ 9. POLICY MANAGEMENT ══════════ -->
+    <h2 id="policy-mgmt">9. Policy Management</h2>
     <p>This section covers endpoints for managing TPA-activated policies. All endpoints in this section require the policy to have status <code>tpa_services_activated</code>.</p>
 
-    <h3 id="sme-s8-1">8.1 List Active Members</h3>
+    <h3 id="s9-1">9.1 List Active Members</h3>
     <div class="endpoint"><span class="method method-get">GET</span> /policies/{purchase_request_id}/members/</div>
     <p>Returns only <strong>active members</strong> for a TPA-activated policy.</p>
     <div class="callout">
@@ -2287,7 +2199,7 @@
       <li><code>403</code> — Policy exists but TPA services are not activated. Message includes current status, e.g. <code>"Current policy status: \"Issued\"."</code></li>
     </ul>
 
-    <h3 id="sme-s8-2">8.2 List All Members (Active and Inactive)</h3>
+    <h3 id="s9-2">9.2 List All Members (Active and Inactive)</h3>
     <div class="endpoint"><span class="method method-get">GET</span> /policies/{purchase_request_id}/members/all/</div>
     <p>Returns <strong>all members</strong> (both active and inactive) for a TPA-activated policy.</p>
     <div class="callout">
@@ -2306,7 +2218,7 @@
       <li>Search active members: <code>GET /policies/123/members/all/?is_active=true&search=Ahmed</code></li>
     </ul>
 
-    <h3 id="sme-s8-3">8.3 Download Active Members Excel</h3>
+    <h3 id="s9-3">9.3 Download Active Members Excel</h3>
     <div class="endpoint"><span class="method method-get">GET</span> /policies/{purchase_request_id}/members/download/</div>
     <p>Downloads an Excel file containing all <strong>active members</strong> for a TPA-activated policy.</p>
     <div class="callout">
@@ -2336,7 +2248,7 @@
       <li><code>403</code> — Policy exists but TPA services are not activated. Message includes current status</li>
     </ul>
 
-    <h3 id="sme-s8-4">8.4 Get Member Details</h3>
+    <h3 id="s9-4">9.4 Get Member Details</h3>
     <div class="endpoint"><span class="method method-get">GET</span> /members/{member_id}/</div>
     <p>Returns detailed information for a specific policy member.</p>
     <div class="callout">
@@ -2372,14 +2284,14 @@
 
     <hr>
 
-    <!-- ══════════ 8. INVOICES ══════════ -->
-    <h3 id="sme-invoices" style="font-size:1.1rem;color:var(--purple);margin-bottom:4px;">Invoices</h3>
+    <!-- ══════════ 9. INVOICES ══════════ -->
+    <h3 id="invoices" style="font-size:1.1rem;color:var(--purple);margin-bottom:4px;">Invoices</h3>
     <div class="callout">
       <p><strong>Accessible from <code>pending_issuance</code> status onward</strong> (includes <code>pending_review</code>, <code>pending_signature</code>, <code>issued</code>, <code>tpa_services_activated</code>).<br>
       All invoice endpoints validate: <strong>(1)</strong> Ownership — policy must belong to authenticated broker. <strong>(2)</strong> Status — must be in the list above.</p>
     </div>
 
-    <h3 id="sme-s8-5">8.5 List All Invoices</h3>
+    <h3 id="s9-5">9.5 List All Invoices</h3>
     <div class="endpoint"><span class="method method-get">GET</span> /policies/{purchase_request_id}/invoices/</div>
     <p>Returns all invoices for a policy. Each invoice includes its <code>settlement_status</code> and nested <code>settlement</code> details.</p>
     <p><strong>invoice_type values:</strong> <code>initial</code>, <code>side_pool</code>, <code>other</code></p>
@@ -2413,7 +2325,7 @@
       <li><code>404</code> — Policy not found or does not belong to you, or status not in allowed statuses</li>
     </ul>
 
-    <h3 id="sme-s8-6">8.6 Get Invoice Details</h3>
+    <h3 id="s9-6">9.6 Get Invoice Details</h3>
     <div class="endpoint"><span class="method method-get">GET</span> /policies/{purchase_request_id}/invoices/{invoice_id}/</div>
     <p>Returns full details of a single invoice including settlement status and settlement details. Same response structure as a single item from 8.5.</p>
     <p><strong>Error Responses:</strong></p>
@@ -2421,7 +2333,7 @@
       <li><code>404</code> — Policy or invoice not found / does not belong to you</li>
     </ul>
 
-    <h3 id="sme-s8-7">8.7 Check Invoice Status</h3>
+    <h3 id="s9-7">9.7 Check Invoice Status</h3>
     <div class="endpoint"><span class="method method-get">GET</span> /policies/{purchase_request_id}/invoices/{invoice_id}/status/</div>
     <p>Lightweight status check for an invoice and its settlement. Use this to poll settlement progress.</p>
     <p><strong>Success Response (200 OK):</strong></p>
@@ -2441,7 +2353,7 @@
       <li><code>404</code> — Policy or invoice not found</li>
     </ul>
 
-    <h3 id="sme-s8-8">8.8 Download Invoice PDF</h3>
+    <h3 id="s9-8">9.8 Download Invoice PDF</h3>
     <div class="endpoint"><span class="method method-get">GET</span> /policies/{purchase_request_id}/invoices/{invoice_id}/download/</div>
     <p>Downloads the invoice PDF. Returns binary PDF with <code>Content-Disposition: attachment; filename="invoice_{invoice_number}.pdf"</code>.</p>
     <p><strong>Error Responses:</strong></p>
@@ -2449,7 +2361,7 @@
       <li><code>404</code> — Policy/invoice not found, or no PDF has been uploaded for this invoice yet</li>
     </ul>
 
-    <h3 id="sme-s8-9">8.9 Download Members Premium Breakdown Excel</h3>
+    <h3 id="s9-9">9.9 Download Members Premium Breakdown Excel</h3>
     <div class="endpoint"><span class="method method-get">GET</span> /policies/{purchase_request_id}/invoices/{invoice_id}/breakdown/</div>
     <p>Downloads an Excel file (<code>.xlsx</code>) with all premium calculation members for this policy.</p>
     <p><strong>Excel columns:</strong> Name, Date of Birth, Age, Country, Member Type, National ID, Staff ID, Mobile Number, Medical Category, Life Category, Medical Premium, Life Premium</p>
@@ -2459,7 +2371,7 @@
       <li><code>404</code> — Policy/invoice not found, no quotation, or no members found</li>
     </ul>
 
-    <h3 id="sme-s8-10">8.10 Settle Invoice (Submit Payment)</h3>
+    <h3 id="s9-10">9.10 Settle Invoice (Submit Payment)</h3>
     <div class="endpoint"><span class="method method-post">POST</span> /policies/{purchase_request_id}/invoices/{invoice_id}/settle/</div>
     <p>Submits a settlement for an invoice. <strong>One settlement per invoice (upsert)</strong> — re-submitting updates the existing settlement.</p>
     <p><strong>Content-Type:</strong> <code>multipart/form-data</code></p>
@@ -2502,7 +2414,7 @@
       <li><code>404</code> — Policy or invoice not found</li>
     </ul>
 
-    <h3 id="sme-s8-11">8.11 Download Proof of Payment</h3>
+    <h3 id="s9-11">9.11 Download Proof of Payment</h3>
     <div class="endpoint"><span class="method method-get">GET</span> /policies/{purchase_request_id}/invoices/{invoice_id}/proof/</div>
     <p>Downloads the proof of payment file for an invoice's settlement. Returns binary file with <code>Content-Disposition: attachment; filename="proof_{invoice_number}.pdf"</code>.</p>
     <p><strong>Error Responses:</strong></p>
@@ -2513,7 +2425,7 @@
     <hr>
 
     <!-- ══════════ STATUS FLOW ══════════ -->
-    <h2 id="sme-status-flow">Status Flows</h2>
+    <h2 id="status-flow">Status Flows</h2>
 
     <!-- Quotation / Policy Status -->
     <div class="diagram-section">
@@ -2608,11 +2520,11 @@
         <thead><tr><th>Status</th><th>Description</th><th>Who sets it</th></tr></thead>
         <tbody>
           <tr><td><span class="status status-draft">draft</span></td><td>ER being built — items freely editable</td><td>System on create</td></tr>
-          <tr><td><span class="status status-pending">pending</span></td><td>Submitted — TPA reviewing</td><td>Broker (9.8 Submit)</td></tr>
+          <tr><td><span class="status status-pending">pending</span></td><td>Submitted — TPA reviewing</td><td>Broker (10.8 Submit)</td></tr>
           <tr><td><span class="status status-issued">approved</span></td><td>All items approved; members updated</td><td>Admin / TPA</td></tr>
           <tr><td><span class="status status-pending">partially_approved</span></td><td>Mix of approved and rejected items</td><td>Admin / TPA</td></tr>
           <tr><td><span class="status status-rejected">rejected</span></td><td>All items rejected</td><td>Admin / TPA</td></tr>
-          <tr><td><span class="status status-expired">cancelled</span></td><td>Broker cancelled a draft ER</td><td>Broker (9.4 Cancel)</td></tr>
+          <tr><td><span class="status status-expired">cancelled</span></td><td>Broker cancelled a draft ER</td><td>Broker (10.4 Cancel)</td></tr>
         </tbody>
       </table>
       <p class="note">The <strong>open-ER gate</strong> blocks creating a new ER if one already exists in <code>draft</code>, <code>pending</code>, or <code>partially_approved</code> with unresolved pending items. The error response includes <code>existing_er_id</code> and <code>existing_er_status</code>.</p>
@@ -2641,7 +2553,7 @@
         <thead><tr><th>settlement_status</th><th>Description</th><th>Who sets it</th></tr></thead>
         <tbody>
           <tr><td><span class="status status-expired">unsettled</span></td><td>Invoice generated, no proof uploaded</td><td>System (on invoice creation)</td></tr>
-          <tr><td><span class="status status-pending">pending</span></td><td>Proof of payment uploaded by broker</td><td>Broker (8.10 Settle)</td></tr>
+          <tr><td><span class="status status-pending">pending</span></td><td>Proof of payment uploaded by broker</td><td>Broker (9.10 Settle)</td></tr>
           <tr><td><span class="status status-issued">settled</span></td><td>Admin confirmed receipt</td><td>Admin</td></tr>
         </tbody>
       </table>
@@ -2683,27 +2595,27 @@
     <hr>
 
     <!-- ══════════ ER WORKFLOW ══════════ -->
-    <h2 id="sme-er-workflow">Endorsement Request Workflow</h2>
+    <h2 id="er-workflow">Endorsement Request Workflow</h2>
     <p>How to create and submit an ER to add, remove, or update members on a <code>tpa_services_activated</code> policy.</p>
 
     <h3>Lifecycle Steps</h3>
     <ol class="step-list">
-      <li><strong>Create ER</strong> (9.2) — POST /policies/{id}/endorsement-requests/
+      <li><strong>Create ER</strong> (10.2) — POST /policies/{id}/endorsement-requests/
         <small>Blocked by open-ER gate if a draft/pending/partially_approved ER already exists · Returns existing_er_id and existing_er_status on block</small>
       </li>
-      <li><strong>Add items individually</strong> (9.5) — or bulk via Excel import (step 3)
+      <li><strong>Add items individually</strong> (10.5) — or bulk via Excel import (step 3)
         <small>POST /endorsement-requests/{er_id}/items/ · Supports action_type: addition, deletion, update</small>
       </li>
-      <li><strong>Export template + edit + import</strong> (9.6) — alternative bulk approach
+      <li><strong>Export template + edit + import</strong> (10.6) — alternative bulk approach
         <small>GET export-template/ → edit Excel offline → POST import/ · Additions for new rows · Updates for changed name/phone · Unchanged rows skipped</small>
       </li>
-      <li><strong>Review ER items</strong> (9.3) — verify all items are correct
+      <li><strong>Review ER items</strong> (10.3) — verify all items are correct
         <small>GET /endorsement-requests/{er_id}/ · Remove individual items via 9.7 if needed · er_type recalculates automatically</small>
       </li>
-      <li><strong>Submit ER</strong> (9.8) — runs all 7 validation gates
+      <li><strong>Submit ER</strong> (10.8) — runs all 7 validation gates
         <small>POST /endorsement-requests/{er_id}/submit/ · Status → pending · GlobeMed alteration email sent automatically</small>
       </li>
-      <li><strong>(If needed) Cancel ER</strong> (9.4) — only available while status is <code>draft</code>
+      <li><strong>(If needed) Cancel ER</strong> (10.4) — only available while status is <code>draft</code>
         <small>POST /endorsement-requests/{er_id}/cancel/ · Status draft → cancelled · Once submitted (pending) cancellation is not possible</small>
       </li>
     </ol>
@@ -2724,7 +2636,7 @@
       </div>
     </div>
 
-    <h3>Submit Validation Gates (9.8)</h3>
+    <h3>Submit Validation Gates (10.8)</h3>
     <p>All 7 gates must pass in order for the ER to be submitted:</p>
     <ul class="gate-list">
       <li><span class="gate-badge">Gate 1</span><div><strong>Not Empty</strong> — ER must have at least 1 item. Returns <code>400: Cannot submit an empty endorsement request</code></div></li>
@@ -2733,7 +2645,7 @@
       <li><span class="gate-badge">Gate 4</span><div><strong>Addition Data Validation</strong> — NID 14-digit format + DOB cross-check; no duplicate NIDs within ER or against active policy members; staff ID uniqueness; 11-digit mobile number</div></li>
       <li><span class="gate-badge warn">Gate 5</span><div><strong>Medical Category Restriction</strong> — <code>medical_category_id</code> for additions must already be used by at least one active policy member (skipped if policy has no categorised active members yet)</div></li>
       <li><span class="gate-badge">Gate 6</span><div><strong>Life Category Normalisation</strong> — <code>life_category_id</code> on any spouse or child addition item is automatically set to <code>null</code></div></li>
-      <li><span class="gate-badge warn">Gate 7</span><div><strong>Document Requirements</strong> (applies when <code>today &gt; inception_date + 30 days</code>): spouse → Marriage Certificate required; child born ≤ 30 days → allowed; child born &gt; 30 days → ER blocked entirely; name-change update → National ID document required</div></li>
+      <li><span class="gate-badge warn">Gate 7</span><div><strong>Document Requirements</strong> (applies when <code>today &gt; inception_date + 30 days</code>): spouse → Marriage Certificate required; child born ≤ 30 days → allowed; child born &gt; 30 days → ER blocked entirely; name-change update → National ID document required; SME medical re-addition (deleted member's National ID) → Rehiring Document required</div></li>
     </ul>
 
     <h3>Excel Export / Import Workflow</h3>
@@ -2773,24 +2685,24 @@
     <hr>
 
     <!-- ══════════ INVOICE WORKFLOW ══════════ -->
-    <h2 id="sme-invoice-flow">Invoice Settling Workflow</h2>
+    <h2 id="invoice-flow">Invoice Settling Workflow</h2>
     <p>Invoices are generated by admin and visible to the broker from <code>pending_issuance</code> status onwards.</p>
 
     <h3>Settling Steps</h3>
     <ol class="step-list">
-      <li><strong>List Invoices</strong> (8.5) — review all invoices and their settlement status
+      <li><strong>List Invoices</strong> (9.5) — review all invoices and their settlement status
         <small>GET /policies/{id}/invoices/ · Includes settlement_status: unsettled / pending / settled</small>
       </li>
-      <li><strong>Get Invoice Details</strong> (8.6) — check amount, due date, breakdown
+      <li><strong>Get Invoice Details</strong> (9.6) — check amount, due date, breakdown
         <small>GET /policies/{id}/invoices/{invoice_id}/</small>
       </li>
-      <li><strong>Download Invoice PDF</strong> (8.8) — optional, review the document
+      <li><strong>Download Invoice PDF</strong> (9.8) — optional, review the document
         <small>GET /policies/{id}/invoices/{invoice_id}/download/</small>
       </li>
-      <li><strong>Download Members Breakdown</strong> (8.9) — optional, per-member premium Excel
+      <li><strong>Download Members Breakdown</strong> (9.9) — optional, per-member premium Excel
         <small>GET /policies/{id}/invoices/{invoice_id}/breakdown/ · Returns .xlsx with Medical + Life premium per member</small>
       </li>
-      <li><strong>Settle Invoice</strong> (8.10) — upload proof of payment
+      <li><strong>Settle Invoice</strong> (9.10) — upload proof of payment
         <small>POST /policies/{id}/invoices/{invoice_id}/settle/ · multipart: proof_of_payment (PDF/JPG/PNG) + optional amount + collection_date · settlement_status → pending</small>
       </li>
       <li><strong>Admin confirms</strong> — settlement_status changes to <code>settled</code>
@@ -2807,7 +2719,7 @@
       <div class="flow-v-gap"></div>
       <div class="flow-v-row">
         <span class="fn fn-blue">Download &amp; Review</span>
-        <span class="fn-label">optional — invoice PDF (8.8) + per-member premium breakdown Excel (8.9)</span>
+        <span class="fn-label">optional — invoice PDF (9.8) + per-member premium breakdown Excel (9.9)</span>
       </div>
       <div class="flow-v-gap"></div>
       <div class="flow-v-row">
@@ -2857,60 +2769,61 @@
     <hr>
 
     <!-- ══════════ ENDPOINT REF ══════════ -->
-    <h2 id="sme-endpoint-ref">Complete Endpoint Reference</h2>
+    <h2 id="endpoint-ref">Complete Endpoint Reference</h2>
     <table>
       <thead><tr><th>#</th><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead>
       <tbody>
         <tr><td>1.1</td><td><span class="method method-post">POST</span></td><td><code>/auth/login/</code></td><td>Login</td></tr>
         <tr><td>1.2</td><td><span class="method method-post">POST</span></td><td><code>/auth/token/refresh/</code></td><td>Refresh token</td></tr>
-        <tr><td>2.1</td><td><span class="method method-post">POST</span></td><td><code>/leads/</code></td><td>Create lead (with optional docs)</td></tr>
-        <tr><td>2.2</td><td><span class="method method-get">GET</span></td><td><code>/leads/</code></td><td>List leads</td></tr>
-        <tr><td>2.3</td><td><span class="method method-get">GET</span></td><td><code>/leads/{id}/</code></td><td>Get lead details</td></tr>
-        <tr><td>2.4</td><td><span class="method method-patch">PATCH</span></td><td><code>/leads/{id}/</code></td><td>Update lead</td></tr>
-        <tr><td>2.5</td><td><span class="method method-get">GET</span></td><td><code>/leads/{id}/documents/</code></td><td>Get lead document status</td></tr>
-        <tr><td>2.6</td><td><span class="method method-get">GET</span> <span class="method method-post">POST</span></td><td><code>/leads/{id}/upload-tax-id/</code></td><td>Upload/Get Tax ID document</td></tr>
-        <tr><td>2.7</td><td><span class="method method-get">GET</span> <span class="method method-post">POST</span></td><td><code>/leads/{id}/upload-commercial-registry/</code></td><td>Upload/Get Commercial Registry</td></tr>
-        <tr><td>2.8</td><td><span class="method method-get">GET</span> <span class="method method-post">POST</span></td><td><code>/leads/{id}/upload-kyc/</code></td><td>Upload/Get KYC document</td></tr>
-        <tr><td>2.9</td><td><span class="method method-get">GET</span> <span class="method method-post">POST</span></td><td><code>/leads/{id}/upload-broker-of-record/</code></td><td>Upload/Get Broker of Record (PDF)</td></tr>
-        <tr><td>3.1</td><td><span class="method method-post">POST</span></td><td><code>/purchase-requests/</code></td><td>Create quotation (draft)</td></tr>
-        <tr><td>3.2</td><td><span class="method method-get">GET</span></td><td><code>/purchase-requests/</code></td><td>List quotations</td></tr>
-        <tr><td>3.3</td><td><span class="method method-get">GET</span> <span class="method method-patch">PATCH</span></td><td><code>/purchase-requests/{id}/</code></td><td>Get/update quotation details</td></tr>
-        <tr><td>3.4</td><td><span class="method method-get">GET</span></td><td><code>/purchase-requests/{id}/documents/</code></td><td>Get quotation document status</td></tr>
-        <tr><td>3.5</td><td><span class="method method-get">GET</span></td><td><code>/purchase-requests/{id}/members/</code></td><td>Get members</td></tr>
-        <tr><td>3.6</td><td><span class="method method-patch">PATCH</span></td><td><code>/purchase-requests/{id}/members/</code></td><td>Update members (3 fields)</td></tr>
-        <tr><td>3.7</td><td><span class="method method-get">GET</span></td><td><code>/purchase-requests/{id}/first-premium-breakdown/</code></td><td>First premium breakdown</td></tr>
-        <tr><td>4.1</td><td><span class="method method-get">GET</span></td><td><code>/purchase-requests/{id}/payment-frequency/</code></td><td>Get payment frequency</td></tr>
-        <tr><td>4.2</td><td><span class="method method-patch">PATCH</span></td><td><code>/purchase-requests/{id}/payment-frequency/</code></td><td>Update payment frequency</td></tr>
-        <tr><td>4.3</td><td><span class="method method-get">GET</span></td><td><code>/purchase-requests/{id}/reimbursement/</code></td><td>Get reimbursement</td></tr>
-        <tr><td>4.4</td><td><span class="method method-patch">PATCH</span></td><td><code>/purchase-requests/{id}/reimbursement/</code></td><td>Set reimbursement (employee)</td></tr>
-        <tr><td>4.5</td><td><span class="method method-patch">PATCH</span></td><td><code>/purchase-requests/{id}/reimbursement/</code></td><td>Set reimbursement (company)</td></tr>
-        <tr><td>4.6</td><td><span class="method method-get">GET</span> <span class="method method-patch">PATCH</span></td><td><code>/purchase-requests/{id}/pool/</code></td><td>Get/Set pool (optional, draft/pending_documents)</td></tr>
-        <tr><td>5.1</td><td><span class="method method-post">POST</span></td><td><code>/purchase-requests/{id}/upload-signed-document/</code></td><td>Upload signed document</td></tr>
-        <tr><td>6.1</td><td><span class="method method-post">POST</span></td><td><code>/purchase-requests/{id}/submit-for-approval/</code></td><td>Submit for approval</td></tr>
-        <tr><td>6.2</td><td><span class="method method-post">POST</span></td><td><code>/purchase-requests/{id}/submit-issuance/</code></td><td>Submit for issuance</td></tr>
-        <tr><td>7.1</td><td><span class="method method-get">GET</span></td><td><code>/purchase-requests/{id}/download-contract/</code></td><td>Download contract PDF (issued only)</td></tr>
-        <tr><td>7.2</td><td><span class="method method-get">GET</span></td><td><code>/purchase-requests/{id}/download-signed-quotation/</code></td><td>Download signed quotation PDF</td></tr>
-        <tr><td>7.3</td><td><span class="method method-get">GET</span></td><td><code>/purchase-requests/{id}/download-quotation-pdf/</code></td><td>Download quotation proposal PDF (any status)</td></tr>
-        <tr><td>8.1</td><td><span class="method method-get">GET</span></td><td><code>/policies/{id}/members/</code></td><td>List active members (TPA-activated only)</td></tr>
-        <tr><td>8.2</td><td><span class="method method-get">GET</span></td><td><code>/policies/{id}/members/all/</code></td><td>List all members — active and inactive (TPA-activated only)</td></tr>
-        <tr><td>8.3</td><td><span class="method method-get">GET</span></td><td><code>/policies/{id}/members/download/</code></td><td>Download active members Excel (TPA-activated only)</td></tr>
-        <tr><td>8.4</td><td><span class="method method-get">GET</span></td><td><code>/members/{id}/</code></td><td>Get member details (TPA-activated only)</td></tr>
-        <tr><td>8.5</td><td><span class="method method-get">GET</span></td><td><code>/policies/{id}/invoices/</code></td><td>List all invoices with settlement status</td></tr>
-        <tr><td>8.6</td><td><span class="method method-get">GET</span></td><td><code>/policies/{id}/invoices/{invoice_id}/</code></td><td>Get invoice details with settlement status</td></tr>
-        <tr><td>8.7</td><td><span class="method method-get">GET</span></td><td><code>/policies/{id}/invoices/{invoice_id}/status/</code></td><td>Check invoice and settlement status</td></tr>
-        <tr><td>8.8</td><td><span class="method method-get">GET</span></td><td><code>/policies/{id}/invoices/{invoice_id}/download/</code></td><td>Download invoice PDF</td></tr>
-        <tr><td>8.9</td><td><span class="method method-get">GET</span></td><td><code>/policies/{id}/invoices/{invoice_id}/breakdown/</code></td><td>Download members premium breakdown Excel</td></tr>
-        <tr><td>8.10</td><td><span class="method method-post">POST</span></td><td><code>/policies/{id}/invoices/{invoice_id}/settle/</code></td><td>Submit settlement with proof of payment</td></tr>
-        <tr><td>8.11</td><td><span class="method method-get">GET</span></td><td><code>/policies/{id}/invoices/{invoice_id}/proof/</code></td><td>Download proof of payment</td></tr>
-        <tr><td>9.1</td><td><span class="method method-get">GET</span></td><td><code>/policies/{id}/endorsement-requests/</code></td><td>List all ERs (optional <code>?status=</code> filter)</td></tr>
-        <tr><td>9.2</td><td><span class="method method-post">POST</span></td><td><code>/policies/{id}/endorsement-requests/</code></td><td>Create ER (open-ER gate enforced)</td></tr>
-        <tr><td>9.3</td><td><span class="method method-get">GET</span></td><td><code>/endorsement-requests/{er_id}/</code></td><td>Get ER detail with all nested items</td></tr>
-        <tr><td>9.4</td><td><span class="method method-post">POST</span></td><td><code>/endorsement-requests/{er_id}/cancel/</code></td><td>Cancel ER (draft → cancelled)</td></tr>
-        <tr><td>9.5</td><td><span class="method method-post">POST</span></td><td><code>/endorsement-requests/{er_id}/items/</code></td><td>Add item (addition / deletion / update)</td></tr>
-        <tr><td>9.6</td><td><span class="method method-get">GET</span></td><td><code>/endorsement-requests/{er_id}/export-template/</code></td><td>Export ER template (Excel with active members)</td></tr>
-        <tr><td>9.6</td><td><span class="method method-post">POST</span></td><td><code>/endorsement-requests/{er_id}/import/</code></td><td>Import filled Excel to bulk-create ER items</td></tr>
-        <tr><td>9.7</td><td><span class="method method-delete">DELETE</span></td><td><code>/endorsement-requests/{er_id}/items/{item_id}/</code></td><td>Remove item from draft ER</td></tr>
-        <tr><td>9.8</td><td><span class="method method-post">POST</span></td><td><code>/endorsement-requests/{er_id}/submit/</code></td><td>Submit ER for operations review</td></tr>
+        <tr><td>2.1</td><td><span class="method method-post">POST</span></td><td><code>/sme/api/v2/ocr/process/</code></td><td>OCR — extract data from document (v2 path)</td></tr>
+        <tr><td>3.1</td><td><span class="method method-post">POST</span></td><td><code>/leads/</code></td><td>Create lead (with optional docs)</td></tr>
+        <tr><td>3.2</td><td><span class="method method-get">GET</span></td><td><code>/leads/</code></td><td>List leads</td></tr>
+        <tr><td>3.3</td><td><span class="method method-get">GET</span></td><td><code>/leads/{id}/</code></td><td>Get lead details</td></tr>
+        <tr><td>3.4</td><td><span class="method method-patch">PATCH</span></td><td><code>/leads/{id}/</code></td><td>Update lead</td></tr>
+        <tr><td>3.5</td><td><span class="method method-get">GET</span></td><td><code>/leads/{id}/documents/</code></td><td>Get lead document status</td></tr>
+        <tr><td>3.6</td><td><span class="method method-get">GET</span> <span class="method method-post">POST</span></td><td><code>/leads/{id}/upload-tax-id/</code></td><td>Upload/Get Tax ID document</td></tr>
+        <tr><td>3.7</td><td><span class="method method-get">GET</span> <span class="method method-post">POST</span></td><td><code>/leads/{id}/upload-commercial-registry/</code></td><td>Upload/Get Commercial Registry</td></tr>
+        <tr><td>3.8</td><td><span class="method method-get">GET</span> <span class="method method-post">POST</span></td><td><code>/leads/{id}/upload-kyc/</code></td><td>Upload/Get KYC document</td></tr>
+        <tr><td>3.9</td><td><span class="method method-get">GET</span> <span class="method method-post">POST</span></td><td><code>/leads/{id}/upload-broker-of-record/</code></td><td>Upload/Get Broker of Record (PDF)</td></tr>
+        <tr><td>4.1</td><td><span class="method method-post">POST</span></td><td><code>/purchase-requests/</code></td><td>Create quotation (draft)</td></tr>
+        <tr><td>4.2</td><td><span class="method method-get">GET</span></td><td><code>/purchase-requests/</code></td><td>List quotations</td></tr>
+        <tr><td>4.3</td><td><span class="method method-get">GET</span> <span class="method method-patch">PATCH</span></td><td><code>/purchase-requests/{id}/</code></td><td>Get/update quotation details</td></tr>
+        <tr><td>4.4</td><td><span class="method method-get">GET</span></td><td><code>/purchase-requests/{id}/documents/</code></td><td>Get quotation document status</td></tr>
+        <tr><td>4.5</td><td><span class="method method-get">GET</span></td><td><code>/purchase-requests/{id}/members/</code></td><td>Get members</td></tr>
+        <tr><td>4.6</td><td><span class="method method-patch">PATCH</span></td><td><code>/purchase-requests/{id}/members/</code></td><td>Update members (3 fields)</td></tr>
+        <tr><td>4.7</td><td><span class="method method-get">GET</span></td><td><code>/purchase-requests/{id}/first-premium-breakdown/</code></td><td>First premium breakdown</td></tr>
+        <tr><td>5.1</td><td><span class="method method-get">GET</span></td><td><code>/purchase-requests/{id}/payment-frequency/</code></td><td>Get payment frequency</td></tr>
+        <tr><td>5.2</td><td><span class="method method-patch">PATCH</span></td><td><code>/purchase-requests/{id}/payment-frequency/</code></td><td>Update payment frequency</td></tr>
+        <tr><td>5.3</td><td><span class="method method-get">GET</span></td><td><code>/purchase-requests/{id}/reimbursement/</code></td><td>Get reimbursement</td></tr>
+        <tr><td>5.4</td><td><span class="method method-patch">PATCH</span></td><td><code>/purchase-requests/{id}/reimbursement/</code></td><td>Set reimbursement (employee)</td></tr>
+        <tr><td>5.5</td><td><span class="method method-patch">PATCH</span></td><td><code>/purchase-requests/{id}/reimbursement/</code></td><td>Set reimbursement (company)</td></tr>
+        <tr><td>5.6</td><td><span class="method method-get">GET</span> <span class="method method-patch">PATCH</span></td><td><code>/purchase-requests/{id}/pool/</code></td><td>Get/Set pool (optional, draft/pending_documents)</td></tr>
+        <tr><td>6.1</td><td><span class="method method-post">POST</span></td><td><code>/purchase-requests/{id}/upload-signed-document/</code></td><td>Upload signed document</td></tr>
+        <tr><td>7.1</td><td><span class="method method-post">POST</span></td><td><code>/purchase-requests/{id}/submit-for-approval/</code></td><td>Submit for approval</td></tr>
+        <tr><td>7.2</td><td><span class="method method-post">POST</span></td><td><code>/purchase-requests/{id}/submit-issuance/</code></td><td>Submit for issuance</td></tr>
+        <tr><td>8.1</td><td><span class="method method-get">GET</span></td><td><code>/purchase-requests/{id}/download-contract/</code></td><td>Download contract PDF (issued only)</td></tr>
+        <tr><td>8.2</td><td><span class="method method-get">GET</span></td><td><code>/purchase-requests/{id}/download-signed-quotation/</code></td><td>Download signed quotation PDF</td></tr>
+        <tr><td>8.3</td><td><span class="method method-get">GET</span></td><td><code>/purchase-requests/{id}/download-quotation-pdf/</code></td><td>Download quotation proposal PDF (any status)</td></tr>
+        <tr><td>9.1</td><td><span class="method method-get">GET</span></td><td><code>/policies/{id}/members/</code></td><td>List active members (TPA-activated only)</td></tr>
+        <tr><td>9.2</td><td><span class="method method-get">GET</span></td><td><code>/policies/{id}/members/all/</code></td><td>List all members — active and inactive (TPA-activated only)</td></tr>
+        <tr><td>9.3</td><td><span class="method method-get">GET</span></td><td><code>/policies/{id}/members/download/</code></td><td>Download active members Excel (TPA-activated only)</td></tr>
+        <tr><td>9.4</td><td><span class="method method-get">GET</span></td><td><code>/members/{id}/</code></td><td>Get member details (TPA-activated only)</td></tr>
+        <tr><td>9.5</td><td><span class="method method-get">GET</span></td><td><code>/policies/{id}/invoices/</code></td><td>List all invoices with settlement status</td></tr>
+        <tr><td>9.6</td><td><span class="method method-get">GET</span></td><td><code>/policies/{id}/invoices/{invoice_id}/</code></td><td>Get invoice details with settlement status</td></tr>
+        <tr><td>9.7</td><td><span class="method method-get">GET</span></td><td><code>/policies/{id}/invoices/{invoice_id}/status/</code></td><td>Check invoice and settlement status</td></tr>
+        <tr><td>9.8</td><td><span class="method method-get">GET</span></td><td><code>/policies/{id}/invoices/{invoice_id}/download/</code></td><td>Download invoice PDF</td></tr>
+        <tr><td>9.9</td><td><span class="method method-get">GET</span></td><td><code>/policies/{id}/invoices/{invoice_id}/breakdown/</code></td><td>Download members premium breakdown Excel</td></tr>
+        <tr><td>9.10</td><td><span class="method method-post">POST</span></td><td><code>/policies/{id}/invoices/{invoice_id}/settle/</code></td><td>Submit settlement with proof of payment</td></tr>
+        <tr><td>9.11</td><td><span class="method method-get">GET</span></td><td><code>/policies/{id}/invoices/{invoice_id}/proof/</code></td><td>Download proof of payment</td></tr>
+        <tr><td>10.1</td><td><span class="method method-get">GET</span></td><td><code>/policies/{id}/endorsement-requests/</code></td><td>List all ERs (optional <code>?status=</code> filter)</td></tr>
+        <tr><td>10.2</td><td><span class="method method-post">POST</span></td><td><code>/policies/{id}/endorsement-requests/</code></td><td>Create ER (open-ER gate enforced)</td></tr>
+        <tr><td>10.3</td><td><span class="method method-get">GET</span></td><td><code>/endorsement-requests/{er_id}/</code></td><td>Get ER detail with all nested items</td></tr>
+        <tr><td>10.4</td><td><span class="method method-post">POST</span></td><td><code>/endorsement-requests/{er_id}/cancel/</code></td><td>Cancel ER (draft → cancelled)</td></tr>
+        <tr><td>10.5</td><td><span class="method method-post">POST</span></td><td><code>/endorsement-requests/{er_id}/items/</code></td><td>Add item (addition / deletion / update)</td></tr>
+        <tr><td>10.6</td><td><span class="method method-get">GET</span></td><td><code>/endorsement-requests/{er_id}/export-template/</code></td><td>Export ER template (Excel with active members)</td></tr>
+        <tr><td>10.6</td><td><span class="method method-post">POST</span></td><td><code>/endorsement-requests/{er_id}/import/</code></td><td>Import filled Excel to bulk-create ER items</td></tr>
+        <tr><td>10.7</td><td><span class="method method-delete">DELETE</span></td><td><code>/endorsement-requests/{er_id}/items/{item_id}/</code></td><td>Remove item from draft ER</td></tr>
+        <tr><td>10.8</td><td><span class="method method-post">POST</span></td><td><code>/endorsement-requests/{er_id}/submit/</code></td><td>Submit ER for operations review</td></tr>
       </tbody>
     </table>
 
@@ -2923,966 +2836,6 @@
     </div>
 
   </div><!-- /content -->
-</div>
-<div class="main">
-
-  <header class="hero">
-    <h1 id="comm-overview">KAF Broker Commission API <span class="version-badge">v1.0</span></h1>
-    <p class="subtitle">KAF Life Insurance — Integration Documentation</p>
-    <div class="base-url-block">
-      <div class="base-url-label">Base URL</div>
-      <div class="base-url" id="comm-baseUrl">
-        <span>https://appstaging.kaf.com.eg/sme/api/broker-commission/</span>
-        <span class="env-badge">Staging</span>
-        <span class="copy-hint">click to copy</span>
-      </div>
-    </div>
-    <div class="actions">
-      <a class="btn-download" href="CommisionAPI/Broker_Commission_API.postman_collection.json" download>
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-        Download Postman Collection
-      </a>
-    </div>
-  </header>
-
-  <div class="content">
-
-    <div class="callout">
-      <h3>Authentication</h3>
-      <p>All endpoints (except <strong>1.1 Login</strong>) require a valid JWT access token in the <code>Authorization</code> header:</p>
-      <p><code>Authorization: Bearer &lt;access_token&gt;</code></p>
-    </div>
-
-    <h2 id="comm-auth">1. Authentication</h2>
-
-    <h3 id="comm-s1-1">1.1 Login</h3>
-    <div class="endpoint"><span class="method method-post">POST</span> /login/</div>
-    <p>Broker login with email and password. Returns JWT access and refresh tokens plus broker user details.</p>
-    <p><strong>Request Body (JSON):</strong></p>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
-      <tbody>
-        <tr><td><code>email</code></td><td>string</td><td>Yes</td><td>Broker registered email</td></tr>
-        <tr><td><code>password</code></td><td>string</td><td>Yes</td><td>Broker password</td></tr>
-      </tbody>
-    </table>
-    <p><strong>Success Response (200 OK):</strong></p>
-    <pre class="json">{
-  <span class="key">"status_code"</span>: <span class="num">200</span>,
-  <span class="key">"message"</span>: <span class="str">"Login successful"</span>,
-  <span class="key">"data"</span>: {
-    <span class="key">"user"</span>: {
-      <span class="key">"id"</span>: <span class="num">1</span>,
-      <span class="key">"first_name"</span>: <span class="str">"John"</span>,
-      <span class="key">"last_name"</span>: <span class="str">"Doe"</span>,
-      <span class="key">"email"</span>: <span class="str">"broker@example.com"</span>,
-      <span class="key">"is_broker"</span>: <span class="bool">true</span>,
-      <span class="key">"broker_fra_id"</span>: <span class="str">"FRA-123"</span>,
-      <span class="key">"broker_status"</span>: <span class="str">"individual"</span>,
-      <span class="key">"broker_data_confirmed"</span>: <span class="bool">true</span>
-    },
-    <span class="key">"credentials"</span>: {
-      <span class="key">"access_token"</span>: <span class="str">"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."</span>,
-      <span class="key">"refresh_token"</span>: <span class="str">"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."</span>
-    }
-  }
-}</pre>
-    <p><strong>Error Responses:</strong></p>
-    <table>
-      <thead><tr><th>Status</th><th>Cause</th></tr></thead>
-      <tbody>
-        <tr><td>400</td><td><code>email</code> and/or <code>password</code> missing or malformed</td></tr>
-        <tr><td>401</td><td>Invalid credentials, account inactive, or user not found</td></tr>
-        <tr><td>403</td><td>User is not a broker or broker data is not confirmed</td></tr>
-      </tbody>
-    </table>
-
-    <hr>
-
-    <h2 id="comm-bank-details">2. Broker Bank Details</h2>
-    <p>Bank details must be submitted and approved before a commission can be paid out. The authenticated broker can retrieve their current details or submit new ones. A stamped bank details PDF is required on first submission.</p>
-
-    <h3 id="comm-s2-1">2.1 Get Bank Details</h3>
-    <div class="endpoint"><span class="method method-get">GET</span> /bank-details/</div>
-    <p>Returns the broker's current bank details. If no details have been submitted yet, an empty payload is returned without creating a database row.</p>
-    <p><strong>Headers:</strong> <code>Authorization: Bearer &lt;access_token&gt;</code></p>
-    <p><strong>Success Response (200 OK) — existing details:</strong></p>
-    <pre class="json">{
-  <span class="key">"id"</span>: <span class="num">7</span>,
-  <span class="key">"broker"</span>: <span class="num">12</span>,
-  <span class="key">"broker_fra_id"</span>: <span class="str">"FRA-123"</span>,
-  <span class="key">"broker_name"</span>: <span class="str">"John Doe"</span>,
-  <span class="key">"submitted_by_email"</span>: <span class="str">"broker@example.com"</span>,
-  <span class="key">"is_firm_shared"</span>: <span class="bool">true</span>,
-  <span class="key">"bank_name"</span>: <span class="str">"CIB"</span>,
-  <span class="key">"bank_branch_name"</span>: <span class="str">"Mohandeseen"</span>,
-  <span class="key">"account_name"</span>: <span class="str">"John Doe Broker Account"</span>,
-  <span class="key">"account_number"</span>: <span class="str">"1234567890"</span>,
-  <span class="key">"swift_code"</span>: <span class="str">"CIBEGCXA"</span>,
-  <span class="key">"iban"</span>: <span class="str">"EG000000000000000000000000"</span>,
-  <span class="key">"has_stamped_bank_details"</span>: <span class="bool">true</span>,
-  <span class="key">"status"</span>: <span class="str">"pending"</span>,
-  <span class="key">"status_display"</span>: <span class="str">"Pending Approval"</span>,
-  <span class="key">"rejection_reason"</span>: <span class="str">""</span>,
-  <span class="key">"is_editable"</span>: <span class="bool">true</span>,
-  <span class="key">"exists"</span>: <span class="bool">true</span>,
-  <span class="key">"reviewed_at"</span>: <span class="null">null</span>,
-  <span class="key">"created_at"</span>: <span class="str">"2026-09-02T10:00:00Z"</span>,
-  <span class="key">"updated_at"</span>: <span class="str">"2026-09-02T10:00:00Z"</span>
-}</pre>
-    <p><strong>Success Response (200 OK) — no details yet:</strong></p>
-    <pre class="json">{
-  <span class="key">"id"</span>: <span class="null">null</span>,
-  <span class="key">"broker"</span>: <span class="num">12</span>,
-  <span class="key">"broker_fra_id"</span>: <span class="str">"FRA-123"</span>,
-  <span class="key">"broker_name"</span>: <span class="str">"John Doe"</span>,
-  <span class="key">"bank_name"</span>: <span class="str">""</span>,
-  <span class="key">"account_name"</span>: <span class="str">""</span>,
-  <span class="key">"account_number"</span>: <span class="str">""</span>,
-  <span class="key">"status"</span>: <span class="str">"pending"</span>,
-  <span class="key">"exists"</span>: <span class="bool">false</span>,
-  <span class="key">"is_editable"</span>: <span class="bool">true</span>
-}</pre>
-
-    <h3 id="comm-s2-2">2.2 Add / Update Bank Details</h3>
-    <div class="endpoint"><span class="method method-post">POST</span> /bank-details/</div>
-    <p>Submit or resubmit the broker's bank details. On first submit a new row is created; on subsequent submits the existing row is updated and its status is reset to <span class="status status-pending">pending</span> for re-approval. A stamped bank details PDF must be supplied.</p>
-    <p><strong>Headers:</strong></p>
-    <table>
-      <thead><tr><th>Header</th><th>Value</th></tr></thead>
-      <tbody>
-        <tr><td><code>Authorization</code></td><td>Bearer &lt;access_token&gt;</td></tr>
-        <tr><td><code>Content-Type</code></td><td>multipart/form-data</td></tr>
-      </tbody>
-    </table>
-    <p><strong>Request Body (multipart/form-data):</strong></p>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
-      <tbody>
-        <tr><td><code>bank_name</code></td><td>string</td><td>Yes</td><td>Bank name (must match an active Egyptian bank)</td></tr>
-        <tr><td><code>account_name</code></td><td>string</td><td>Yes</td><td>Account holder name</td></tr>
-        <tr><td><code>account_number</code></td><td>string</td><td>Yes</td><td>Bank account number</td></tr>
-        <tr><td><code>bank_branch_name</code></td><td>string</td><td>No</td><td>Branch name</td></tr>
-        <tr><td><code>swift_code</code></td><td>string</td><td>No</td><td>SWIFT code</td></tr>
-        <tr><td><code>iban</code></td><td>string</td><td>No</td><td>IBAN</td></tr>
-        <tr><td><code>stamped_bank_details</code></td><td>file</td><td>Yes</td><td>Stamped bank details PDF</td></tr>
-      </tbody>
-    </table>
-    <p><strong>Success Response (201 Created on first submit, 200 OK on resubmit):</strong></p>
-    <pre class="json">{
-  <span class="key">"id"</span>: <span class="num">7</span>,
-  <span class="key">"bank_name"</span>: <span class="str">"CIB"</span>,
-  <span class="key">"account_name"</span>: <span class="str">"John Doe Broker Account"</span>,
-  <span class="key">"account_number"</span>: <span class="str">"1234567890"</span>,
-  <span class="key">"status"</span>: <span class="str">"pending"</span>,
-  <span class="key">"status_display"</span>: <span class="str">"Pending Approval"</span>,
-  <span class="key">"is_editable"</span>: <span class="bool">true</span>,
-  <span class="key">"exists"</span>: <span class="bool">true</span>
-}</pre>
-    <p><strong>Error Responses:</strong></p>
-    <table>
-      <thead><tr><th>Status</th><th>Cause</th></tr></thead>
-      <tbody>
-        <tr><td>400</td><td>Missing required fields, invalid bank name, or non-PDF stamped file</td></tr>
-        <tr><td>400</td><td>Broker FRA ID is required before submitting bank details</td></tr>
-        <tr><td>400</td><td>Approved bank details cannot be changed (use resubmit flow)</td></tr>
-      </tbody>
-    </table>
-    <p class="note"><strong>Note:</strong> Use <code>PATCH /bank-details/</code> to update an existing row partially. Approved bank details cannot be changed directly; resubmit via <code>POST</code> instead.</p>
-
-    <hr>
-
-    <h2 id="comm-commissions">3. Commissions</h2>
-    <p>These endpoints let a broker view their own commissions and upload the required E-Invoice for each commission. Data is scoped strictly to the authenticated broker.</p>
-
-    <h3 id="comm-s3-1">3.1 List All Commissions</h3>
-    <div class="endpoint"><span class="method method-get">GET</span> /commissions/</div>
-    <p>Returns all commissions belonging to the authenticated broker, with optional filters for status and payment state.</p>
-    <p><strong>Headers:</strong> <code>Authorization: Bearer &lt;access_token&gt;</code></p>
-    <p><strong>Query Parameters:</strong></p>
-    <table>
-      <thead><tr><th>Param</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody>
-        <tr><td><code>status</code></td><td>string</td><td>Filter by commission status. Accepts comma-separated values, e.g. <code>pending_bank_details_approval,e_invoice_uploaded</code></td></tr>
-        <tr><td><code>paid</code></td><td>boolean</td><td><code>true</code> or <code>false</code></td></tr>
-      </tbody>
-    </table>
-    <p><strong>Success Response (200 OK):</strong></p>
-    <pre class="json">[
-  {
-    <span class="key">"id"</span>: <span class="num">42</span>,
-    <span class="key">"invoice_number"</span>: <span class="str">"2026/SME-1-000001"</span>,
-    <span class="key">"invoice_type"</span>: <span class="str">"initial"</span>,
-    <span class="key">"invoice_type_display"</span>: <span class="str">"Initial"</span>,
-    <span class="key">"company_name"</span>: <span class="str">"Acme Egypt"</span>,
-    <span class="key">"policy_number"</span>: <span class="str">"GTL20260000001"</span>,
-    <span class="key">"broker_name"</span>: <span class="str">"John Doe"</span>,
-    <span class="key">"broker_email"</span>: <span class="str">"broker@example.com"</span>,
-    <span class="key">"product_type"</span>: <span class="str">"medical"</span>,
-    <span class="key">"commission_rate"</span>: <span class="str">"5.00"</span>,
-    <span class="key">"net_premium_base"</span>: <span class="str">"10000.00"</span>,
-    <span class="key">"gross_commission"</span>: <span class="str">"500.00"</span>,
-    <span class="key">"payroll_tax_amount"</span>: <span class="str">"50.00"</span>,
-    <span class="key">"net_payable"</span>: <span class="str">"450.00"</span>,
-    <span class="key">"status"</span>: <span class="str">"e_invoice_uploaded"</span>,
-    <span class="key">"status_display"</span>: <span class="str">"E-Invoice Uploaded"</span>,
-    <span class="key">"rejection_reason"</span>: <span class="str">""</span>,
-    <span class="key">"has_e_invoice"</span>: <span class="bool">true</span>,
-    <span class="key">"has_signed_voucher"</span>: <span class="bool">false</span>,
-    <span class="key">"has_swift_payment_pdf"</span>: <span class="bool">false</span>,
-    <span class="key">"can_upload_e_invoice"</span>: <span class="bool">true</span>,
-    <span class="key">"bank_details_status"</span>: <span class="str">"approved"</span>,
-    <span class="key">"bank_details_approved"</span>: <span class="bool">true</span>,
-    <span class="key">"last_ai_check_decision"</span>: <span class="str">"matched"</span>,
-    <span class="key">"last_ai_check_reasoning"</span>: <span class="str">"The e-invoice figures match the expected commission amounts."</span>,
-    <span class="key">"paid"</span>: <span class="bool">false</span>,
-    <span class="key">"paid_date"</span>: <span class="null">null</span>,
-    <span class="key">"created_at"</span>: <span class="str">"2026-09-01T10:00:00Z"</span>,
-    <span class="key">"updated_at"</span>: <span class="str">"2026-09-02T10:00:00Z"</span>
-  }
-]</pre>
-
-    <h3 id="comm-s3-2">3.2 Specific Commission Status</h3>
-    <div class="endpoint"><span class="method method-get">GET</span> /commissions/{id}/</div>
-    <p>Retrieves the full details and current status of a single commission. The commission must belong to the authenticated broker.</p>
-    <p><strong>Headers:</strong> <code>Authorization: Bearer &lt;access_token&gt;</code></p>
-    <p><strong>Path Parameter:</strong></p>
-    <table>
-      <thead><tr><th>Param</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody>
-        <tr><td><code>id</code></td><td>integer</td><td>Commission ID</td></tr>
-      </tbody>
-    </table>
-    <p><strong>Success Response (200 OK):</strong></p>
-    <pre class="json">{
-  <span class="key">"id"</span>: <span class="num">42</span>,
-  <span class="key">"invoice_number"</span>: <span class="str">"2026/SME-1-000001"</span>,
-  <span class="key">"status"</span>: <span class="str">"awaiting_signed_voucher"</span>,
-  <span class="key">"status_display"</span>: <span class="str">"Awaiting Signed Voucher"</span>,
-  <span class="key">"can_upload_e_invoice"</span>: <span class="bool">false</span>,
-  <span class="key">"bank_details_status"</span>: <span class="str">"approved"</span>,
-  <span class="key">"bank_details_approved"</span>: <span class="bool">true</span>,
-  <span class="key">"last_ai_check_decision"</span>: <span class="str">"matched"</span>,
-  <span class="key">"paid"</span>: <span class="bool">false</span>,
-  <span class="key">"paid_date"</span>: <span class="null">null</span>
-}</pre>
-    <p><strong>Error Responses:</strong></p>
-    <table>
-      <thead><tr><th>Status</th><th>Cause</th></tr></thead>
-      <tbody>
-        <tr><td>404</td><td>Commission not found or does not belong to the broker</td></tr>
-      </tbody>
-    </table>
-
-    <h3 id="comm-s3-3">3.3 Upload E-Invoice</h3>
-    <div class="endpoint"><span class="method method-post">POST</span> /commissions/{id}/upload-e-invoice/</div>
-    <p>Upload the E-Invoice PDF for a commission. The uploaded file is saved and then passed to <code>BrokerCommissionService.record_e_invoice_upload</code>, which runs the KAF AI matching check and updates the commission status automatically.</p>
-    <p><strong>Headers:</strong></p>
-    <table>
-      <thead><tr><th>Header</th><th>Value</th></tr></thead>
-      <tbody>
-        <tr><td><code>Authorization</code></td><td>Bearer &lt;access_token&gt;</td></tr>
-        <tr><td><code>Content-Type</code></td><td>multipart/form-data</td></tr>
-      </tbody>
-    </table>
-    <p><strong>Path Parameter:</strong></p>
-    <table>
-      <thead><tr><th>Param</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody>
-        <tr><td><code>id</code></td><td>integer</td><td>Commission ID</td></tr>
-      </tbody>
-    </table>
-    <p><strong>Request Body (multipart/form-data):</strong></p>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
-      <tbody>
-        <tr><td><code>e_invoice</code></td><td>file</td><td>Yes</td><td>E-Invoice PDF file</td></tr>
-      </tbody>
-    </table>
-    <p><strong>Success Response (200 OK):</strong></p>
-    <pre class="json">{
-  <span class="key">"message"</span>: <span class="str">"E-Invoice approved by KAF AI."</span>,
-  <span class="key">"commission"</span>: {
-    <span class="key">"id"</span>: <span class="num">42</span>,
-    <span class="key">"status"</span>: <span class="str">"awaiting_signed_voucher"</span>,
-    <span class="key">"status_display"</span>: <span class="str">"Awaiting Signed Voucher"</span>,
-    <span class="key">"has_e_invoice"</span>: <span class="bool">true</span>,
-    <span class="key">"can_upload_e_invoice"</span>: <span class="bool">false</span>
-  },
-  <span class="key">"ai_check"</span>: {
-    <span class="key">"decision"</span>: <span class="str">"matched"</span>,
-    <span class="key">"decision_display"</span>: <span class="str">"Matched"</span>,
-    <span class="key">"reasoning"</span>: <span class="str">"The e-invoice figures match the expected commission amounts."</span>,
-    <span class="key">"rejection_reason"</span>: <span class="str">""</span>
-  }
-}</pre>
-    <p><strong>Status transitions after upload:</strong></p>
-    <ul>
-      <li>If bank details are pending/rejected, the file is stored but status stays unchanged.</li>
-      <li>Otherwise the commission moves to <span class="status status-awaiting">e_invoice_uploaded</span>, the AI check runs, and the status becomes:
-        <ul>
-          <li><span class="status status-awaiting">awaiting_signed_voucher</span> when the E-Invoice is matched</li>
-          <li><span class="status status-rejected">rejected</span> when the E-Invoice is mismatched, with <code>rejection_reason</code> populated</li>
-        </ul>
-      </li>
-    </ul>
-    <p><strong>Error Responses:</strong></p>
-    <table>
-      <thead><tr><th>Status</th><th>Cause</th></tr></thead>
-      <tbody>
-        <tr><td>400</td><td>No E-Invoice file provided or commission status does not allow upload</td></tr>
-        <tr><td>404</td><td>Commission not found or does not belong to the broker</td></tr>
-      </tbody>
-    </table>
-
-    <hr>
-
-    <h2 id="comm-status-flow">Commission Status Flow</h2>
-    <p>The commission lifecycle for broker payouts.</p>
-    <table>
-      <thead><tr><th>Status</th><th>Description</th></tr></thead>
-      <tbody>
-        <tr><td><span class="status status-pending">pending_bank_details_approval</span></td><td>Commission is created but broker bank details are not approved yet</td></tr>
-        <tr><td><span class="status status-rejected">bank_details_rejected</span></td><td>Bank details were rejected; resubmit bank details to proceed</td></tr>
-        <tr><td><span class="status status-pending">e_invoice_uploaded</span></td><td>E-Invoice uploaded, pending AI verification</td></tr>
-        <tr><td><span class="status status-rejected">rejected</span></td><td>E-Invoice did not pass AI validation; re-upload after fixing</td></tr>
-        <tr><td><span class="status status-awaiting">awaiting_signed_voucher</span></td><td>E-Invoice approved; broker must upload signed voucher next</td></tr>
-        <tr><td><span class="status status-approved">approved_for_payment</span></td><td>Commission approved and queued for payment</td></tr>
-        <tr><td><span class="status status-paid">paid</span></td><td>Payment completed</td></tr>
-      </tbody>
-    </table>
-
-    <h2 id="comm-workflow">Workflow Summary</h2>
-    <p>Typical broker journey for managing commissions.</p>
-    <div class="flow-v">
-      <div class="flow-v-row"><span class="fn fn-purple fn-pill">Login</span><span class="fn-label">1.1 &mdash; obtain access_token</span></div>
-      <div class="flow-v-gap"></div>
-      <div class="flow-v-row"><span class="fn fn-blue">Add Bank Details</span><span class="fn-label">2.2 &mdash; submit stamped PDF, wait for approval</span></div>
-      <div class="flow-v-gap"></div>
-      <div class="flow-v-row"><span class="fn fn-grey">List Commissions</span><span class="fn-label">3.1 &mdash; view all commissions and statuses</span></div>
-      <div class="flow-v-gap"></div>
-      <div class="flow-v-row"><span class="fn fn-yellow">Commission Status</span><span class="fn-label">3.2 &mdash; check specific commission details</span></div>
-      <div class="flow-v-gap"></div>
-      <div class="flow-v-row"><span class="fn fn-green fn-pill">Upload E-Invoice</span><span class="fn-label">3.3 &mdash; AI matching runs and status updates automatically</span></div>
-    </div>
-
-    <hr>
-
-    <h2 id="comm-endpoint-ref">Complete Endpoint Reference</h2>
-    <table>
-      <thead><tr><th>#</th><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead>
-      <tbody>
-        <tr><td>1.1</td><td><span class="method method-post">POST</span></td><td><code>/login/</code></td><td>Broker login (email + password)</td></tr>
-        <tr><td>2.1</td><td><span class="method method-get">GET</span></td><td><code>/bank-details/</code></td><td>Retrieve broker bank details</td></tr>
-        <tr><td>2.2</td><td><span class="method method-post">POST</span></td><td><code>/bank-details/</code></td><td>Submit / resubmit bank details</td></tr>
-        <tr><td>3.1</td><td><span class="method method-get">GET</span></td><td><code>/commissions/</code></td><td>List all commissions and statuses</td></tr>
-        <tr><td>3.2</td><td><span class="method method-get">GET</span></td><td><code>/commissions/{id}/</code></td><td>Show specific commission status</td></tr>
-        <tr><td>3.3</td><td><span class="method method-post">POST</span></td><td><code>/commissions/{id}/upload-e-invoice/</code></td><td>Upload E-Invoice (AI matching + auto status change)</td></tr>
-      </tbody>
-    </table>
-
-    <div class="footer">
-      <a href="https://www.kaf.com.eg/" target="_blank" rel="noopener noreferrer" title="Visit KAF" style="display:block; width:40px; margin:0 auto 12px;">
-        <img src="https://cdn.prod.website-files.com/66cda1fb23a068f9c28860b2/66dc1d41973146c2ff7c3881_LOGO.avif" alt="KAF" style="width:40px; opacity:0.4; transition:opacity 0.2s;" onmouseover="this.style.opacity='0.7'" onmouseout="this.style.opacity='0.4'">
-      </a>
-      KAF Life Insurance &copy; 2026 — Broker Commission API V1
-    </div>
-
-  </div>
-</div>
-<div class="main">
-
-  <header class="hero">
-    <h1 id="tail-overview">KAF Tailored Group Life API <span class="version-badge">v1.0</span></h1>
-    <p class="subtitle">KAF Life Insurance — Integration Documentation</p>
-    <div class="base-url-block">
-      <div class="base-url-label">Base URL</div>
-      <div class="base-url" id="tail-baseUrl">
-        <span>https://appstaging.kaf.com.eg/api/tailored-group-life/</span>
-        <span class="env-badge">Staging</span>
-        <span class="copy-hint">click to copy</span>
-      </div>
-    </div>
-    <div class="actions">
-      <a class="btn-download" href="TailoredAPI/Tailored_Group_Life_API.postman_collection.json" download>
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-        Download Postman Collection
-      </a>
-    </div>
-  </header>
-
-  <div class="content">
-
-    <div class="callout">
-      <h3>Authentication</h3>
-      <p>All endpoints (except <strong>1.1 Login</strong>) require a valid JWT access token in the <code>Authorization</code> header:</p>
-      <p><code>Authorization: Bearer &lt;access_token&gt;</code></p>
-    </div>
-
-    <!-- ══════════ 1. AUTHENTICATION ══════════ -->
-    <h2 id="tail-auth">1. Authentication</h2>
-
-    <h3 id="tail-s1-1">1.1 Login</h3>
-    <div class="endpoint"><span class="method method-post">POST</span> /auth/login/</div>
-    <p>Broker login with email and password. Returns JWT access and refresh tokens plus broker user details.</p>
-    <p><strong>Request Body (JSON):</strong></p>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
-      <tbody>
-        <tr><td><code>email</code></td><td>string</td><td>Yes</td><td>Broker registered email</td></tr>
-        <tr><td><code>password</code></td><td>string</td><td>Yes</td><td>Broker password</td></tr>
-      </tbody>
-    </table>
-    <p><strong>Success Response (200 OK):</strong></p>
-    <pre class="json">{
-  <span class="key">"access_token"</span>: <span class="str">"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."</span>,
-  <span class="key">"refresh_token"</span>: <span class="str">"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."</span>,
-  <span class="key">"user"</span>: {
-    <span class="key">"id"</span>: <span class="num">1</span>,
-    <span class="key">"email"</span>: <span class="str">"broker@example.com"</span>,
-    <span class="key">"first_name"</span>: <span class="str">"John"</span>,
-    <span class="key">"last_name"</span>: <span class="str">"Doe"</span>,
-    <span class="key">"is_broker"</span>: <span class="bool">true</span>,
-    <span class="key">"broker_fra_id"</span>: <span class="str">"FRA-123"</span>
-  }
-}</pre>
-    <p><strong>Error Responses:</strong></p>
-    <table>
-      <thead><tr><th>Status</th><th>Cause</th></tr></thead>
-      <tbody>
-        <tr><td>400</td><td><code>email</code> and/or <code>password</code> missing</td></tr>
-        <tr><td>401</td><td>User does not exist or invalid credentials / inactive account</td></tr>
-        <tr><td>403</td><td>User is not a broker</td></tr>
-      </tbody>
-    </table>
-
-    <hr>
-
-    <!-- ══════════ 2. LEAD MANAGEMENT ══════════ -->
-    <h2 id="tail-leads">2. Lead Management</h2>
-    <p>A <strong>Lead</strong> represents a corporate client. The authenticated broker owns every lead they create. Leads can optionally be nested under a parent lead.</p>
-
-    <h3 id="tail-s2-1">2.1 List Leads</h3>
-    <div class="endpoint"><span class="method method-get">GET</span> /leads/</div>
-    <p>Returns all leads belonging to the authenticated broker. Use the returned <code>id</code> as <code>parent</code> when creating a child lead or as <code>main_lead_id</code> when creating a quotation.</p>
-    <p><strong>Headers:</strong> <code>Authorization: Bearer &lt;access_token&gt;</code></p>
-    <p><strong>Success Response (200 OK):</strong></p>
-    <pre class="json">[
-  {
-    <span class="key">"id"</span>: <span class="num">10</span>,
-    <span class="key">"lead_type"</span>: <span class="str">"corporate"</span>,
-    <span class="key">"company_english_name"</span>: <span class="str">"Acme Egypt"</span>,
-    <span class="key">"company_arabic_name"</span>: <span class="str">"اكمي مصر"</span>,
-    <span class="key">"tax_id"</span>: <span class="str">"123456789"</span>,
-    <span class="key">"company_name_on_ecard"</span>: <span class="str">"Acme Egypt Ltd."</span>,
-    <span class="key">"parent"</span>: <span class="null">null</span>,
-    <span class="key">"created_at"</span>: <span class="str">"2026-09-02T10:00:00Z"</span>,
-    <span class="key">"updated_at"</span>: <span class="str">"2026-09-02T10:00:00Z"</span>
-  }
-]</pre>
-
-    <h3 id="tail-s2-2">2.2 Create Lead</h3>
-    <div class="endpoint"><span class="method method-post">POST</span> /leads/</div>
-    <p>Create a new corporate lead. The authenticated broker is set as the lead owner and creator.</p>
-    <p><strong>Headers:</strong> <code>Authorization: Bearer &lt;access_token&gt;</code></p>
-    <p><strong>Required Fields:</strong></p>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody>
-        <tr><td><code>company_english_name</code></td><td>string</td><td>Company name in English</td></tr>
-        <tr><td><code>company_arabic_name</code></td><td>string</td><td>Company name in Arabic</td></tr>
-        <tr><td><code>company_name_on_ecard</code></td><td>string</td><td>Name as it should appear on the E-card</td></tr>
-        <tr><td><code>tax_id</code></td><td>string</td><td>Tax ID</td></tr>
-      </tbody>
-    </table>
-    <p><strong>Optional Fields:</strong></p>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody>
-        <tr><td><code>parent</code></td><td>integer</td><td>ID of a lead owned by the same broker</td></tr>
-        <tr><td><code>tax_card_activity_code</code></td><td>string</td><td>Tax card activity code</td></tr>
-        <tr><td><code>tax_card_issue_date</code></td><td>date</td><td>YYYY-MM-DD</td></tr>
-        <tr><td><code>tax_card_expiry_date</code></td><td>date</td><td>YYYY-MM-DD</td></tr>
-        <tr><td><code>commercial_registry</code></td><td>string</td><td>Commercial registry number</td></tr>
-        <tr><td><code>company_address_ar</code></td><td>string</td><td>Company address in Arabic</td></tr>
-        <tr><td><code>contact_person_name</code></td><td>string</td><td>Contact person name</td></tr>
-        <tr><td><code>contact_person_title</code></td><td>string</td><td>Contact person title</td></tr>
-        <tr><td><code>contact_person_mobile</code></td><td>string</td><td>11-digit mobile number</td></tr>
-        <tr><td><code>contact_person_email</code></td><td>string</td><td>Contact email</td></tr>
-      </tbody>
-    </table>
-    <p><strong>Example Request:</strong></p>
-    <pre class="json">{
-  <span class="key">"company_english_name"</span>: <span class="str">"Acme Egypt"</span>,
-  <span class="key">"company_arabic_name"</span>: <span class="str">"اكمي مصر"</span>,
-  <span class="key">"company_name_on_ecard"</span>: <span class="str">"Acme Egypt Ltd."</span>,
-  <span class="key">"tax_id"</span>: <span class="str">"123456789"</span>,
-  <span class="key">"contact_person_name"</span>: <span class="str">"John Doe"</span>,
-  <span class="key">"contact_person_mobile"</span>: <span class="str">"01001234567"</span>
-}</pre>
-    <p><strong>Success Response (201 Created):</strong></p>
-    <pre class="json">{
-  <span class="key">"id"</span>: <span class="num">10</span>,
-  <span class="key">"lead_type"</span>: <span class="str">"corporate"</span>,
-  <span class="key">"company_english_name"</span>: <span class="str">"Acme Egypt"</span>,
-  <span class="key">"company_arabic_name"</span>: <span class="str">"اكمي مصر"</span>,
-  <span class="key">"company_name_on_ecard"</span>: <span class="str">"Acme Egypt Ltd."</span>,
-  <span class="key">"tax_id"</span>: <span class="str">"123456789"</span>,
-  <span class="key">"parent"</span>: <span class="null">null</span>,
-  <span class="key">"created_at"</span>: <span class="str">"2026-09-02T10:00:00Z"</span>,
-  <span class="key">"updated_at"</span>: <span class="str">"2026-09-02T10:00:00Z"</span>
-}</pre>
-    <p class="note"><strong>Note:</strong> If <code>parent</code> is supplied, it must reference a lead owned by the same broker; otherwise a validation error is returned.</p>
-
-    <hr>
-
-    <!-- ══════════ 3. QUOTATIONS ══════════ -->
-    <h2 id="tail-quotations">3. Quotations</h2>
-    <p>Create Tailored Group Life quotations and define life categories/plans. The product type is always set to <code>group_life</code>.</p>
-
-    <h3 id="tail-s3-1">3.1 Create Quotation</h3>
-    <div class="endpoint"><span class="method method-post">POST</span> /quotations/</div>
-    <p>Create a new Group Life quotation. Two scenarios are auto-created: a <code>current</code> scenario (index 0) and a <code>requested</code> scenario (index 1).</p>
-    <p><strong>Headers:</strong> <code>Authorization: Bearer &lt;access_token&gt;</code></p>
-    <p><strong>Request Body (JSON):</strong></p>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
-      <tbody>
-        <tr><td><code>company_english_name</code></td><td>string</td><td>Yes</td><td>Company name in English</td></tr>
-        <tr><td><code>company_arabic_name</code></td><td>string</td><td>Yes</td><td>Company name in Arabic</td></tr>
-        <tr><td><code>currency</code></td><td>string</td><td>Yes</td><td><code>EGP</code> or <code>USD</code></td></tr>
-        <tr><td><code>payment_frequency</code></td><td>string</td><td>Yes</td><td><code>monthly</code>, <code>quarterly</code>, <code>semi_annual</code> or <code>annual</code></td></tr>
-        <tr><td><code>main_lead_id</code></td><td>integer</td><td>No</td><td>Lead ID the quotation belongs to (must be owned by broker)</td></tr>
-        <tr><td><code>is_virgin</code></td><td>boolean</td><td>No</td><td><code>true</code> if the company has no prior insurer (default <code>false</code>)</td></tr>
-        <tr><td><code>last_insurer_name</code></td><td>string</td><td>No</td><td>Previous insurer name (relevant when <code>is_virgin=false</code>)</td></tr>
-        <tr><td><code>policy_inception_date</code></td><td>date</td><td>No</td><td>Previous policy inception date (YYYY-MM-DD)</td></tr>
-        <tr><td><code>policy_expiry_date</code></td><td>date</td><td>No</td><td>Previous policy expiry date (YYYY-MM-DD)</td></tr>
-      </tbody>
-    </table>
-    <p><strong>Example Request:</strong></p>
-    <pre class="json">{
-  <span class="key">"company_english_name"</span>: <span class="str">"Acme Egypt"</span>,
-  <span class="key">"company_arabic_name"</span>: <span class="str">"اكمي مصر"</span>,
-  <span class="key">"currency"</span>: <span class="str">"EGP"</span>,
-  <span class="key">"payment_frequency"</span>: <span class="str">"annual"</span>,
-  <span class="key">"main_lead_id"</span>: <span class="num">10</span>,
-  <span class="key">"is_virgin"</span>: <span class="bool">true</span>
-}</pre>
-    <p><strong>Success Response (201 Created):</strong></p>
-    <pre class="json">{
-  <span class="key">"id"</span>: <span class="num">42</span>,
-  <span class="key">"company_english_name"</span>: <span class="str">"Acme Egypt"</span>,
-  <span class="key">"company_arabic_name"</span>: <span class="str">"اكمي مصر"</span>,
-  <span class="key">"currency"</span>: <span class="str">"EGP"</span>,
-  <span class="key">"payment_frequency"</span>: <span class="str">"annual"</span>,
-  <span class="key">"product_type"</span>: <span class="str">"group_life"</span>,
-  <span class="key">"tailored_status"</span>: <span class="str">"draft"</span>,
-  <span class="key">"main_lead_id"</span>: <span class="num">10</span>,
-  <span class="key">"created_at"</span>: <span class="str">"2026-09-02T10:00:00Z"</span>
-}</pre>
-    <p><strong>Error Responses:</strong></p>
-    <table>
-      <thead><tr><th>Status</th><th>Cause</th></tr></thead>
-      <tbody>
-        <tr><td>400</td><td>Missing required fields, invalid <code>currency</code> or <code>payment_frequency</code> choice</td></tr>
-        <tr><td>400</td><td><code>main_lead_id</code> does not exist or does not belong to the broker</td></tr>
-      </tbody>
-    </table>
-
-    <h3 id="tail-s3-2">3.2 Create Category / Plan</h3>
-    <div class="endpoint"><span class="method method-post">POST</span> /quotations/{quotation_id}/categories/</div>
-    <p>Create a life category/plan for a Tailored Group Life quotation. The category can be either a fixed-ceiling plan or a multiple-of-salary plan.</p>
-    <p><strong>Headers:</strong> <code>Authorization: Bearer &lt;access_token&gt;</code></p>
-    <p><strong>Request Body (JSON):</strong></p>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
-      <tbody>
-        <tr><td><code>name</code></td><td>string</td><td>Yes</td><td>Category / plan name</td></tr>
-        <tr><td><code>category_type</code></td><td>string</td><td>Yes</td><td><code>life</code> or <code>sme_life</code></td></tr>
-        <tr><td><code>quotation_id</code></td><td>integer</td><td>Yes</td><td>ID of the quotation (must be owned by broker)</td></tr>
-        <tr><td><code>rate</code></td><td>decimal</td><td>Yes</td><td>Rate percentage</td></tr>
-        <tr><td><code>benefit_ids</code></td><td>array[int]</td><td>Yes</td><td>List of active benefit IDs; at least one required</td></tr>
-        <tr><td><code>is_multiple_of_salary</code></td><td>boolean</td><td>No</td><td>Default <code>false</code></td></tr>
-        <tr><td><code>ceiling</code></td><td>decimal</td><td>Required when <code>is_multiple_of_salary=false</code></td><td>Fixed coverage ceiling</td></tr>
-        <tr><td><code>FCL</code></td><td>decimal</td><td>Required when <code>is_multiple_of_salary=true</code></td><td>Free coverage limit</td></tr>
-        <tr><td><code>minimum_sum_insured</code></td><td>decimal</td><td>Required when <code>is_multiple_of_salary=true</code></td><td>Minimum sum insured</td></tr>
-        <tr><td><code>number_of_months</code></td><td>integer</td><td>Required when <code>is_multiple_of_salary=true</code></td><td>Salary multiplier months</td></tr>
-        <tr><td><code>minimum_members</code></td><td>integer</td><td>No</td><td>Default <code>1</code></td></tr>
-        <tr><td><code>minimum_age</code></td><td>integer</td><td>No</td><td>Minimum member age</td></tr>
-        <tr><td><code>maximum_age</code></td><td>integer</td><td>No</td><td>Maximum member age</td></tr>
-        <tr><td><code>description</code></td><td>string</td><td>No</td><td>Plan description</td></tr>
-        <tr><td><code>is_active</code></td><td>boolean</td><td>No</td><td>Default <code>true</code></td></tr>
-      </tbody>
-    </table>
-    <p><strong>Fixed Ceiling Example:</strong></p>
-    <pre class="json">{
-  <span class="key">"name"</span>: <span class="str">"Plan A"</span>,
-  <span class="key">"category_type"</span>: <span class="str">"life"</span>,
-  <span class="key">"quotation_id"</span>: <span class="num">42</span>,
-  <span class="key">"rate"</span>: <span class="str">"1.500"</span>,
-  <span class="key">"ceiling"</span>: <span class="str">"100000.00"</span>,
-  <span class="key">"is_multiple_of_salary"</span>: <span class="bool">false</span>,
-  <span class="key">"benefit_ids"</span>: [<span class="num">1</span>, <span class="num">2</span>],
-  <span class="key">"minimum_members"</span>: <span class="num">1</span>,
-  <span class="key">"maximum_age"</span>: <span class="num">65</span>
-}</pre>
-    <p><strong>Multiple of Salary Example:</strong></p>
-    <pre class="json">{
-  <span class="key">"name"</span>: <span class="str">"Plan B"</span>,
-  <span class="key">"category_type"</span>: <span class="str">"life"</span>,
-  <span class="key">"quotation_id"</span>: <span class="num">42</span>,
-  <span class="key">"rate"</span>: <span class="str">"1.500"</span>,
-  <span class="key">"is_multiple_of_salary"</span>: <span class="bool">true</span>,
-  <span class="key">"FCL"</span>: <span class="str">"500000.00"</span>,
-  <span class="key">"minimum_sum_insured"</span>: <span class="str">"10000.00"</span>,
-  <span class="key">"number_of_months"</span>: <span class="num">12</span>,
-  <span class="key">"benefit_ids"</span>: [<span class="num">1</span>, <span class="num">2</span>],
-  <span class="key">"minimum_members"</span>: <span class="num">1</span>,
-  <span class="key">"maximum_age"</span>: <span class="num">65</span>
-}</pre>
-    <p><strong>Success Response (201 Created):</strong></p>
-    <pre class="json">{
-  <span class="key">"id"</span>: <span class="num">5</span>,
-  <span class="key">"name"</span>: <span class="str">"Plan A"</span>,
-  <span class="key">"category_type"</span>: <span class="str">"life"</span>,
-  <span class="key">"quotation_id"</span>: <span class="num">42</span>,
-  <span class="key">"is_multiple_of_salary"</span>: <span class="bool">false</span>,
-  <span class="key">"benefits"</span>: [<span class="num">1</span>, <span class="num">2</span>]
-}</pre>
-    <p class="note"><strong>Note:</strong> Do not send <code>ceiling</code> when <code>is_multiple_of_salary=true</code>, and do not send <code>FCL</code>, <code>minimum_sum_insured</code> or <code>number_of_months</code> when <code>is_multiple_of_salary=false</code>.</p>
-
-    <hr>
-
-    <!-- ══════════ 4. REFERENCE DATA ══════════ -->
-    <h2 id="tail-reference">4. Reference Data</h2>
-
-    <h3 id="tail-s4-1">4.1 List Benefits</h3>
-    <div class="endpoint"><span class="method method-get">GET</span> /benefits/</div>
-    <p>Returns all active benefits that can be selected while creating a category via <code>benefit_ids</code>.</p>
-    <p><strong>Headers:</strong> <code>Authorization: Bearer &lt;access_token&gt;</code></p>
-    <p><strong>Success Response (200 OK):</strong></p>
-    <pre class="json">[
-  {
-    <span class="key">"id"</span>: <span class="num">1</span>,
-    <span class="key">"name"</span>: <span class="str">"Accidental Death"</span>,
-    <span class="key">"description"</span>: <span class="str">"Coverage for accidental death"</span>,
-    <span class="key">"is_active"</span>: <span class="bool">true</span>
-  },
-  {
-    <span class="key">"id"</span>: <span class="num">2</span>,
-    <span class="key">"name"</span>: <span class="str">"Permanent Disability"</span>,
-    <span class="key">"description"</span>: <span class="str">"Coverage for permanent disability"</span>,
-    <span class="key">"is_active"</span>: <span class="bool">true</span>
-  }
-]</pre>
-
-    <hr>
-
-    <!-- ══════════ 5. MEMBERS ══════════ -->
-    <h2 id="tail-members">5. Members</h2>
-    <p>Download the member Excel template, fill it, and upload it back. The template columns and validation logic depend on the quotation's life-plan configuration.</p>
-
-    <h3 id="tail-s5-1">5.1 Download Member Template</h3>
-    <div class="endpoint"><span class="method method-get">GET</span> /quotations/{quotation_id}/members/template/</div>
-    <p>Download an Excel template for the quotation. This is the same file generated by the admin <strong>Download Template</strong> button on <code>/admin/smedashboard/premiumcalculation/{quotation_id}/change/</code>.</p>
-    <p><strong>Headers:</strong> <code>Authorization: Bearer &lt;access_token&gt;</code></p>
-    <p><strong>Template Columns — Fixed Ceiling:</strong></p>
-    <pre class="json">name | date_of_birth | national_id | dob_from_nid | age_from_nid | country | life_plan | staff_id | member_lead</pre>
-    <p><strong>Template Columns — Multiple of Salary:</strong></p>
-    <pre class="json">name | date_of_birth | national_id | dob_from_nid | age_from_nid | country | life_plan | staff_id | salary | member_lead</pre>
-    <p><strong>Sheet Layout:</strong></p>
-    <ul>
-      <li><strong>Members</strong> sheet — the sheet to fill and upload</li>
-      <li><strong>Lists</strong> sheet — hidden, contains the country dropdown list</li>
-      <li><strong>Reference</strong> sheet — lists the allowed <code>life_plan</code> and <code>member_lead</code> values, plus a salary note when applicable</li>
-    </ul>
-    <p><strong>Column Notes:</strong></p>
-    <ul>
-      <li><code>name</code>, <code>date_of_birth</code>, <code>national_id</code>, <code>country</code>, <code>staff_id</code> are stored as text to avoid leading-zero and date-format issues.</li>
-      <li><code>dob_from_nid</code> and <code>age_from_nid</code> are <strong>formula assist columns</strong> — they are ignored during upload and are there to help brokers validate the national ID against the date of birth.</li>
-      <li><code>date_of_birth</code> must be <code>YYYY-MM-DD</code>.</li>
-      <li><code>salary</code> appears only when <code>is_multiple_of_salary=true</code> for one of the quotation's life categories or <code>group_life_salary_multiple=true</code>.</li>
-      <li><code>life_plan</code> and <code>member_lead</code> have data-validation dropdowns populated from the quotation's active life categories and the main lead plus its subsidiaries.</li>
-    </ul>
-    <p><strong>Response:</strong> Excel file download with <code>Content-Disposition: attachment; filename="members_template_{company_name}_{quotation_id}.xlsx"</code></p>
-
-    <h3 id="tail-s5-2">5.2 Upload Member Excel</h3>
-    <div class="endpoint"><span class="method method-post">POST</span> /quotations/{quotation_id}/members/upload/</div>
-    <p>Upload a completed Excel member template. The existing members for the selected scenario are replaced and the quotation premiums are recalculated. This endpoint reuses the existing Tailored member-import validation logic.</p>
-    <p><strong>Headers:</strong></p>
-    <table>
-      <thead><tr><th>Header</th><th>Value</th></tr></thead>
-      <tbody>
-        <tr><td><code>Authorization</code></td><td>Bearer &lt;access_token&gt;</td></tr>
-        <tr><td><code>Content-Type</code></td><td>multipart/form-data</td></tr>
-      </tbody>
-    </table>
-    <p><strong>Request Parameters:</strong></p>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
-      <tbody>
-        <tr><td><code>excel_file</code></td><td>file</td><td>Yes</td><td>.xlsx file matching the member template</td></tr>
-        <tr><td><code>inception_date</code></td><td>date</td><td>No</td><td>Reference date for age calculation (YYYY-MM-DD); defaults to the quotation inception date or today</td></tr>
-        <tr><td><code>scenario_id</code></td><td>integer</td><td>No</td><td>Scenario to attach members to; defaults to the <code>current</code> scenario</td></tr>
-      </tbody>
-    </table>
-    <p><strong>Success Response (201 Created):</strong></p>
-    <pre class="json">{
-  <span class="key">"deleted"</span>: <span class="num">0</span>,
-  <span class="key">"created"</span>: <span class="num">25</span>,
-  <span class="key">"total_members"</span>: <span class="num">25</span>,
-  <span class="key">"total_net_premium"</span>: <span class="str">"12500.00"</span>,
-  <span class="key">"total_tax"</span>: <span class="str">"0.00"</span>,
-  <span class="key">"total_with_tax"</span>: <span class="str">"12500.00"</span>,
-  <span class="key">"errors"</span>: [],
-  <span class="key">"excluded_count"</span>: <span class="num">0</span>
-}</pre>
-    <p><strong>Validations:</strong></p>
-    <ul>
-      <li>File must be a valid .xlsx workbook; the first worksheet is read</li>
-      <li>Required columns: <code>name</code>, <code>date_of_birth</code>, <code>life_plan</code></li>
-      <li>Extra columns such as <code>dob_from_nid</code> and <code>age_from_nid</code> are ignored (they are formula helpers from the template)</li>
-      <li><code>date_of_birth</code> must be parseable as <code>YYYY-MM-DD</code></li>
-      <li>Life plan value must match an active life category configured for this quotation</li>
-      <li><code>member_lead</code> value must match the main lead or one of its subsidiaries</li>
-      <li><code>staff_id</code> is provided in the template but is not imported for Group Life (stored as <code>null</code>)</li>
-      <li>National ID format and duplicate detection (within file and against existing members)</li>
-      <li>Age validation against category age ranges</li>
-      <li>Rows that fail validation are reported in <code>errors</code> and counted in <code>excluded_count</code></li>
-    </ul>
-
-    <hr>
-
-    <!-- ══════════ 6. PURCHASE REQUESTS ══════════ -->
-    <h2 id="tail-purchase-requests">6. Purchase Requests</h2>
-
-    <h3 id="tail-s6-1">6.1 Create Purchase Request</h3>
-    <div class="endpoint"><span class="method method-post">POST</span> /purchase-requests/</div>
-    <p>Convert a Tailored Group Life quotation into a purchase request. The development stamp is forced to <code>0</code> and the status is set to <code>pending_client_approval</code> (Pending Client Approval). The KAF policy number and invoices are generated later when an administrator changes the status to <code>pending_issuance</code>.</p>
-    <p><strong>Headers:</strong> <code>Authorization: Bearer &lt;access_token&gt;</code></p>
-    <p><strong>Required Field:</strong></p>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody>
-        <tr><td><code>quotation_id</code></td><td>integer</td><td>ID of the Group Life quotation to convert</td></tr>
-      </tbody>
-    </table>
-    <p><strong>Optional Fields:</strong></p>
-    <table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody>
-        <tr><td><code>lead_id</code></td><td>integer</td><td>Lead to associate (defaults to the quotation's main lead)</td></tr>
-        <tr><td><code>inception_date</code></td><td>date</td><td>Policy inception date <code>YYYY-MM-DD</code></td></tr>
-        <tr><td><code>notes</code></td><td>string</td><td>Free-text notes</td></tr>
-        <tr><td><code>tax_card_number</code></td><td>string</td><td>Tax card number</td></tr>
-        <tr><td><code>commercial_registry_number</code></td><td>string</td><td>Commercial registry number</td></tr>
-        <tr><td><code>tax_card</code></td><td>file</td><td>Tax card image/document</td></tr>
-        <tr><td><code>commercial_registry</code></td><td>file</td><td>Commercial registry document</td></tr>
-      </tbody>
-    </table>
-    <p><strong>Example Request (JSON):</strong></p>
-    <pre class="json">{
-  <span class="key">"quotation_id"</span>: <span class="num">1089</span>,
-  <span class="key">"inception_date"</span>: <span class="str">"2026-09-01"</span>,
-  <span class="key">"notes"</span>: <span class="str">"Client confirmed via email"</span>
-}</pre>
-    <p><strong>Success Response (201 Created):</strong></p>
-    <pre class="json">{
-  <span class="key">"id"</span>: <span class="num">42</span>,
-  <span class="key">"kaf_policy_number"</span>: <span class="null">null</span>,
-  <span class="key">"status"</span>: <span class="str">"pending_client_approval"</span>,
-  <span class="key">"quotation_id"</span>: <span class="num">1089</span>,
-  <span class="key">"lead_id"</span>: <span class="num">10</span>,
-  <span class="key">"inception_date"</span>: <span class="str">"2026-09-01"</span>,
-  <span class="key">"development_stamp"</span>: <span class="str">"0.00"</span>,
-  <span class="key">"created_at"</span>: <span class="str">"2026-09-02T10:00:00Z"</span>,
-  <span class="key">"message"</span>: <span class="str">"Purchase request created successfully"</span>
-}</pre>
-    <p><strong>Behavior:</strong></p>
-    <ul>
-      <li><strong>KAF policy number</strong> remains <code>null</code> while the PR is Pending Client Approval. It is generated when an administrator changes the status to <code>pending_issuance</code>.</li>
-      <li><strong>Invoices and member breakdowns</strong> are generated when the status changes to <code>pending_issuance</code>.</li>
-      <li><strong>Development stamp</strong> is always stored as <code>0</code> regardless of any value sent.</li>
-      <li><strong>Status</strong> is always set to <code>pending_client_approval</code> (Pending Client Approval).</li>
-      <li><strong>Broker</strong> defaults to the quotation broker; otherwise the authenticated broker is used.</li>
-      <li><strong>Lead</strong> defaults to the quotation's <code>main_lead</code> unless <code>lead_id</code> is provided.</li>
-      <li><code>inception_date</code> defaults to the quotation's resolved inception date when omitted, ensuring coverage dates are available for invoice generation.</li>
-      <li>The quotation premium is recalculated for the resolved inception date.</li>
-    </ul>
-    <p class="note"><strong>Note:</strong> To upload files, send the request as <code>multipart/form-data</code>. For JSON-only payloads, use <code>application/json</code>.</p>
-
-    <h3 id="tail-s6-2">6.2 Get Purchase Request Status</h3>
-    <div class="endpoint"><span class="method method-get">GET</span> /purchase-requests/{pr_number}/status/</div>
-    <p>Return the current status of a purchase request. <code>{pr_number}</code> can be either the KAF policy number (e.g., <code>GTL20260000001</code>) or the numeric PR ID.</p>
-    <p><strong>Headers:</strong> <code>Authorization: Bearer &lt;access_token&gt;</code></p>
-    <p><strong>Success Response (200 OK):</strong></p>
-    <pre class="json">{
-  <span class="key">"id"</span>: <span class="num">42</span>,
-  <span class="key">"kaf_policy_number"</span>: <span class="str">"GTL20260000001"</span>,
-  <span class="key">"status"</span>: <span class="str">"pending_client_approval"</span>,
-  <span class="key">"status_display"</span>: <span class="str">"Pending Client Approval"</span>,
-  <span class="key">"quotation_id"</span>: <span class="num">1089</span>,
-  <span class="key">"lead_id"</span>: <span class="num">10</span>,
-  <span class="key">"inception_date"</span>: <span class="str">"2026-09-01"</span>,
-  <span class="key">"created_at"</span>: <span class="str">"2026-09-02T10:00:00Z"</span>,
-  <span class="key">"updated_at"</span>: <span class="str">"2026-09-02T12:00:00Z"</span>
-}</pre>
-    <p><strong>Rejected Response Fields:</strong> When <code>status</code> is <code>rejected</code>, the response also includes:</p>
-    <pre class="json">{
-  <span class="key">"rejection_reason"</span>: <span class="str">"other"</span>,
-  <span class="key">"rejection_reason_display"</span>: <span class="str">"Other"</span>,
-  <span class="key">"rejection_reason_detail"</span>: <span class="str">"The client did not approve the final terms."</span>
-}</pre>
-    <p class="note"><strong>Note:</strong> The broker can only view purchase requests that belong to them or share their FRA ID.</p>
-
-    <h3 id="tail-s6-3">6.3 Display Draft Contract PDF</h3>
-    <div class="endpoint"><span class="method method-get">GET</span> /purchase-requests/{pr_number}/draft-contract/</div>
-    <p>Display the Draft Contract PDF generated for the Group Life purchase request. <code>{pr_number}</code> can be the KAF policy number or numeric PR ID.</p>
-    <p><strong>Headers:</strong> <code>Authorization: Bearer &lt;access_token&gt;</code></p>
-    <p><strong>Response:</strong> A normal PDF response with <code>Content-Type: application/pdf</code> and <code>Content-Disposition: inline</code>, so browsers and API clients with PDF preview support display it directly instead of downloading it as an attachment.</p>
-    <p><strong>Example:</strong></p>
-    <pre class="bash">GET /api/tailored-group-life/purchase-requests/GTL20260000001/draft-contract/
-Authorization: Bearer &lt;access_token&gt;</pre>
-    <p class="note"><strong>Note:</strong> The PDF generated and stored by the existing Purchase Request Draft Contract service is returned. If it is missing, the endpoint generates and saves it first.</p>
-
-    <h3 id="tail-s6-4">6.4 Display Invoice PDF</h3>
-    <div class="endpoint"><span class="method method-get">GET</span> /purchase-requests/{pr_number}/invoice/</div>
-    <p>Display the initial invoice PDF associated with the purchase request. <code>{pr_number}</code> accepts either the KAF policy number or numeric PR ID.</p>
-    <p><strong>Headers:</strong> <code>Authorization: Bearer &lt;access_token&gt;</code></p>
-    <p><strong>Response:</strong> <code>application/pdf</code> with <code>Content-Disposition: inline</code>. The selected invoice number is also returned in the <code>X-Invoice-Number</code> response header.</p>
-    <pre class="bash">GET /api/tailored-group-life/purchase-requests/GTL20260000001/invoice/
-Authorization: Bearer &lt;access_token&gt;</pre>
-
-    <h3 id="tail-s6-5">6.5 Download Member Breakdown Excel</h3>
-    <div class="endpoint"><span class="method method-get">GET</span> /purchase-requests/{pr_number}/member-breakdown/</div>
-    <p>Download the member premium breakdown Excel stored on the initial invoice associated with the purchase request. <code>{pr_number}</code> accepts either the KAF policy number or numeric PR ID.</p>
-    <p><strong>Headers:</strong> <code>Authorization: Bearer &lt;access_token&gt;</code></p>
-    <p><strong>Response:</strong> An <code>.xlsx</code> attachment. If the stored breakdown is missing, the existing invoice member-breakdown generator creates and saves it before returning it. The selected invoice number is returned in <code>X-Invoice-Number</code>.</p>
-    <pre class="bash">GET /api/tailored-group-life/purchase-requests/42/member-breakdown/
-Authorization: Bearer &lt;access_token&gt;</pre>
-
-    <hr>
-
-    <h2 id="tail-endorsements">7. Endorsements</h2>
-    <p>Endorsements are available after the Group Life policy is issued and active policy members have been created.</p>
-    <p class="note"><strong>Note:</strong> All endorsement endpoints are only usable when the purchase request status is <strong>Issued</strong>.</p>
-
-    <h3 id="tail-s7-1">7.1 Create Endorsement</h3>
-    <div class="endpoint"><span class="method method-post">POST</span> /endorsements/</div>
-    <p>Create a draft endorsement using the issued Group Life Purchase Request ID.</p>
-    <p><strong>Headers:</strong> <code>Authorization: Bearer &lt;access_token&gt;</code></p>
-    <pre class="json">{
-  <span class="key">"purchase_request_id"</span>: <span class="num">1064</span>
-}</pre>
-    <p><strong>Response:</strong> <code>201 Created</code> with the endorsement record and <code>er_type: null</code>. Use its <code>id</code> as <code>{er_id}</code> in the template, preview, and apply endpoints. The type is determined automatically as <code>addition</code>, <code>update</code>, <code>deletion</code>, or <code>mixed</code> after endorsement actions are imported or added.</p>
-
-    <h3 id="tail-s7-2">7.2 Download Endorsement Excel</h3>
-    <div class="endpoint"><span class="method method-get">GET</span> /endorsements/{er_id}/template/</div>
-    <p>Download the same bulk import Excel template generated by the admin Endorsement section. It contains example rows for Addition, Delete, and Update, plus dropdown lists for categories and subgroups, instructions, and an ActiveMembers reference sheet.</p>
-    <p><strong>Headers:</strong> <code>Authorization: Bearer &lt;access_token&gt;</code></p>
-    <p><strong>Notes:</strong></p>
-    <ul>
-      <li>The Excel template contains three actions that can be performed on members:
-        <strong>Addition</strong>, <strong>Delete</strong>, and <strong>Update</strong>.</li>
-      <li>Keep only the row for the action you want to perform and fill the data based on that action.</li>
-      <li><strong>National ID</strong> is a mandatory field for all three actions.</li>
-      <li>For <strong>Update</strong> rows, only fill the fields you want to change;
-        National ID is still required so the member can be matched.</li>
-    </ul>
-    <p><strong>Response:</strong> Excel attachment named <code>ER-{er_id}-bulk-import-template.xlsx</code>.</p>
-
-    <h3 id="tail-s7-3">7.3 Preview Endorsement Excel</h3>
-    <div class="endpoint"><span class="method method-post">POST</span> /endorsements/{er_id}/preview/</div>
-    <p>Dry-run parse of the completed bulk import workbook. The file is validated, a preview result is stored on the endorsement request, and the response shows the planned additions, deletions, updates, and any row-level errors or validation messages. Nothing is applied yet.</p>
-    <p><strong>Headers:</strong> <code>Authorization: Bearer &lt;access_token&gt;</code></p>
-    <p><strong>Body:</strong> <code>multipart/form-data</code> with a file field named <code>file</code>. Do not manually set the multipart <code>Content-Type</code>; let the client generate its boundary.</p>
-    <p><strong>Response:</strong> JSON preview summary including counts, per-row messages, and any errors.</p>
-
-    <h3 id="tail-s7-4">7.4 Apply Endorsement Excel</h3>
-    <div class="endpoint"><span class="method method-post">POST</span> /endorsements/{er_id}/apply/</div>
-    <p>Apply the last successful preview stored on the endorsement request. Creates endorsement items, updates the endorsement type, and executes the member changes immediately. Returns the number of items created, members affected, and the FRA sync result (if any).</p>
-    <p><strong>Headers:</strong> <code>Authorization: Bearer &lt;access_token&gt;</code></p>
-    <p><strong>Response:</strong> JSON summary with <code>items_created</code>, <code>members_executed</code>, <code>status</code>, <code>er_type</code>, and <code>fra_sync</code>.</p>
-    <p><strong>Error Responses:</strong></p>
-    <ul>
-      <li><code>400</code> — No preview found, or the last preview contains errors</li>
-    </ul>
-
-    <hr>
-
-    <!-- ══════════ WORKFLOW ══════════ -->
-    <h2 id="tail-workflow">Workflow Summary</h2>
-    <p>Typical broker journey for a Tailored Group Life quotation.</p>
-    <div class="flow-v">
-      <div class="flow-v-row"><span class="fn fn-purple fn-pill">Login</span><span class="fn-label">1.1 &mdash; obtain access_token</span></div>
-      <div class="flow-v-gap"></div>
-      <div class="flow-v-row"><span class="fn fn-blue">Create Lead</span><span class="fn-label">2.2 &mdash; company info; optional parent lead</span></div>
-      <div class="flow-v-gap"></div>
-      <div class="flow-v-row"><span class="fn fn-blue">List Leads</span><span class="fn-label">2.1 &mdash; get lead IDs for main_lead_id / parent</span></div>
-      <div class="flow-v-gap"></div>
-      <div class="flow-v-row"><span class="fn fn-yellow">Create Quotation</span><span class="fn-label">3.1 &mdash; product_type always group_life</span></div>
-      <div class="flow-v-gap"></div>
-      <div class="flow-v-row"><span class="fn fn-orange">Create Category</span><span class="fn-label">3.2 &mdash; fixed ceiling or multiple of salary</span></div>
-      <div class="flow-v-gap"></div>
-      <div class="flow-v-row"><span class="fn fn-grey">List Benefits</span><span class="fn-label">4.1 &mdash; choose benefit_ids for the plan</span></div>
-      <div class="flow-v-gap"></div>
-      <div class="flow-v-row"><span class="fn fn-blue">Download Template</span><span class="fn-label">5.1 &mdash; Excel with salary column when applicable</span></div>
-      <div class="flow-v-gap"></div>
-      <div class="flow-v-row"><span class="fn fn-green fn-pill">Upload Members</span><span class="fn-label">5.2 &mdash; replace scenario members and recalculate premium</span></div>
-      <div class="flow-v-gap"></div>
-      <div class="flow-v-row"><span class="fn fn-purple fn-pill">Create PR</span><span class="fn-label">6.1 &mdash; status pending client approval; policy number and invoice deferred until pending issuance</span></div>
-    </div>
-
-    <h2 id="tail-status-flow">Status Flow</h2>
-    <p>Purchase request lifecycle for Tailored Group Life.</p>
-    <table>
-      <thead><tr><th>Status</th><th>Description</th><th>Editable?</th></tr></thead>
-      <tbody>
-        <tr><td><span class="status status-issued">pending_client_approval</span></td><td>Pending Client Approval (set automatically when the PR is created)</td><td>Read-only for broker; documents can be added</td></tr>
-        <tr><td><span class="status status-pending">pending_issuance</span></td><td>Under operations review / pending issuance</td><td>No</td></tr>
-        <tr><td><span class="status status-pending">pending_review</span></td><td>Pending review by operations</td><td>No</td></tr>
-        <tr><td><span class="status status-pending">pending_signature</span></td><td>Pending client signature</td><td>No</td></tr>
-        <tr><td><span class="status status-draft">issued</span></td><td>Policy issued</td><td>Terminal</td></tr>
-        <tr><td><span class="status status-rejected">rejected</span></td><td>Rejected by operations</td><td>Terminal</td></tr>
-      </tbody>
-    </table>
-    <p class="note"><strong>Note:</strong> Member uploads and category edits are only accepted while the quotation is still in a draft/priced state. Once a purchase request is created, the quotation is locked and the PR status is <code>pending_client_approval</code>.</p>
-
-    <hr>
-
-    <!-- ══════════ ENDPOINT REFERENCE ══════════ -->
-    <h2 id="tail-endpoint-ref">Complete Endpoint Reference</h2>
-    <table>
-      <thead><tr><th>#</th><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead>
-      <tbody>
-        <tr><td>1.1</td><td><span class="method method-post">POST</span></td><td><code>/auth/login/</code></td><td>Broker login (email + password)</td></tr>
-        <tr><td>2.1</td><td><span class="method method-get">GET</span></td><td><code>/leads/</code></td><td>List broker leads</td></tr>
-        <tr><td>2.2</td><td><span class="method method-post">POST</span></td><td><code>/leads/</code></td><td>Create lead (with optional parent)</td></tr>
-        <tr><td>3.1</td><td><span class="method method-post">POST</span></td><td><code>/quotations/</code></td><td>Create Group Life quotation</td></tr>
-        <tr><td>3.2</td><td><span class="method method-post">POST</span></td><td><code>/quotations/{id}/categories/</code></td><td>Create category / plan</td></tr>
-        <tr><td>4.1</td><td><span class="method method-get">GET</span></td><td><code>/benefits/</code></td><td>List active benefits</td></tr>
-        <tr><td>5.1</td><td><span class="method method-get">GET</span></td><td><code>/quotations/{id}/members/template/</code></td><td>Download member Excel template</td></tr>
-        <tr><td>5.2</td><td><span class="method method-post">POST</span></td><td><code>/quotations/{id}/members/upload/</code></td><td>Upload member Excel file</td></tr>
-        <tr><td>6.1</td><td><span class="method method-post">POST</span></td><td><code>/purchase-requests/</code></td><td>Create purchase request</td></tr>
-        <tr><td>6.2</td><td><span class="method method-get">GET</span></td><td><code>/purchase-requests/{pr_number}/status/</code></td><td>Get purchase request status</td></tr>
-        <tr><td>6.3</td><td><span class="method method-get">GET</span></td><td><code>/purchase-requests/{pr_number}/draft-contract/</code></td><td>Display Draft Contract PDF inline</td></tr>
-        <tr><td>6.4</td><td><span class="method method-get">GET</span></td><td><code>/purchase-requests/{pr_number}/invoice/</code></td><td>Display invoice PDF inline</td></tr>
-        <tr><td>6.5</td><td><span class="method method-get">GET</span></td><td><code>/purchase-requests/{pr_number}/member-breakdown/</code></td><td>Download member breakdown Excel</td></tr>
-        <tr><td>7.1</td><td><span class="method method-post">POST</span></td><td><code>/endorsements/</code></td><td>Create endorsement from PR ID</td></tr>
-        <tr><td>7.2</td><td><span class="method method-get">GET</span></td><td><code>/endorsements/{er_id}/template/</code></td><td>Download endorsement Excel</td></tr>
-        <tr><td>7.3</td><td><span class="method method-post">POST</span></td><td><code>/endorsements/{er_id}/preview/</code></td><td>Dry-run preview of endorsement Excel</td></tr>
-        <tr><td>7.4</td><td><span class="method method-post">POST</span></td><td><code>/endorsements/{er_id}/apply/</code></td><td>Apply the stored endorsement preview</td></tr>
-      </tbody>
-    </table>
-
-    <div class="footer">
-      <a href="https://www.kaf.com.eg/" target="_blank" rel="noopener noreferrer" title="Visit KAF" style="display:block; width:40px; margin:0 auto 12px;">
-        <img src="https://cdn.prod.website-files.com/66cda1fb23a068f9c28860b2/66dc1d41973146c2ff7c3881_LOGO.avif" alt="KAF" style="width:40px; opacity:0.4; transition:opacity 0.2s;" onmouseover="this.style.opacity='0.7'" onmouseout="this.style.opacity='0.4'">
-      </a>
-      KAF Life Insurance &copy; 2026 — Tailored Group Life API V1
-    </div>
-
-  </div>
 </div><!-- /main -->
 
 <!-- ═══ BACK TO TOP ═══ -->
@@ -3905,6 +2858,7 @@ Authorization: Bearer &lt;access_token&gt;</pre>
 
     if (!email || !password) return;
 
+    // Show loading state
     btn.disabled = true;
     btn.innerHTML = '<span class="spinner"></span> Signing in...';
     errorEl.classList.remove('visible');
@@ -3918,8 +2872,10 @@ Authorization: Bearer &lt;access_token&gt;</pre>
       const data = await res.json();
 
       if (res.ok && data.data && data.data.user) {
+        // Success — reveal the docs
         document.body.classList.add('authenticated');
       } else {
+        // API returned an error
         const msg = data.message || data.error || data.detail || 'Login failed. Please check your credentials.';
         errorEl.textContent = msg;
         errorEl.classList.add('visible');
@@ -3941,12 +2897,15 @@ const scrollBar = document.getElementById('scrollBar');
 const backToTop = document.getElementById('backToTop');
 
 window.addEventListener('scroll', () => {
+  // Scroll progress
   const h = document.documentElement;
   const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
   scrollBar.style.width = pct + '%';
 
+  // Back-to-top visibility
   backToTop.classList.toggle('visible', window.scrollY > 400);
 
+  // Active nav link
   let current = '';
   sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
   navLinks.forEach(a => {
@@ -3956,52 +2915,42 @@ window.addEventListener('scroll', () => {
 });
 
 // ── Copy buttons + JSON labels on code blocks ──
-document.querySelectorAll('pre.json, pre.bash').forEach(pre => {
+document.querySelectorAll('pre.json').forEach(pre => {
+  // Copy button
   const btn = document.createElement('button');
   btn.className = 'copy-btn';
   btn.textContent = 'Copy';
   btn.addEventListener('click', () => {
-    const text = pre.textContent.replace('Copy', '').replace('JSON', '').replace('BASH', '').trim();
+    const text = pre.textContent.replace('Copy', '').replace('JSON', '').trim();
     navigator.clipboard.writeText(text);
     btn.textContent = 'Copied!';
     setTimeout(() => btn.textContent = 'Copy', 1500);
   });
   pre.appendChild(btn);
 
+  // JSON label
   const label = document.createElement('span');
   label.className = 'code-label';
-  label.textContent = pre.classList.contains('bash') ? 'Bash' : 'JSON';
+  label.textContent = 'JSON';
   pre.appendChild(label);
 });
 
 // ── Section fade-in on scroll ──
-const fadeEls = document.querySelectorAll('h2, h3, .callout, .endpoint, table, pre, .flow, .flow-v');
+const fadeEls = document.querySelectorAll('h2, h3, .callout, .endpoint, table, pre, .flow');
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }});
 }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 fadeEls.forEach(el => { el.classList.add('fade-in'); observer.observe(el); });
 
-// ── Base URL click-to-copy for every hero ──
-document.querySelectorAll('.hero .base-url').forEach(baseUrl => {
+// ── Base URL click-to-copy ──
+const baseUrl = document.querySelector('.hero .base-url');
+if (baseUrl) {
   baseUrl.addEventListener('click', () => {
-    const textSpan = baseUrl.querySelector('span');
-    const text = textSpan ? textSpan.textContent.trim() : baseUrl.textContent.trim();
-    navigator.clipboard.writeText(text);
+    navigator.clipboard.writeText('https://appstaging.kaf.com.eg/sme/api/v1/');
     const hint = baseUrl.querySelector('.copy-hint');
     if (hint) { hint.textContent = 'Copied!'; hint.style.opacity = '1'; setTimeout(() => { hint.textContent = 'click to copy'; hint.style.opacity = ''; }, 1500); }
   });
-});
-
-// ── Collapsible sidebar groups ──
-document.querySelectorAll('.sidebar-group .toggle-arrow').forEach(btn => {
-  btn.addEventListener('click', (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    const group = btn.closest('.sidebar-group');
-    const isCollapsed = group.classList.toggle('collapsed');
-    btn.setAttribute('aria-expanded', String(!isCollapsed));
-  });
-});
+}
 </script>
 </body>
 </html>
