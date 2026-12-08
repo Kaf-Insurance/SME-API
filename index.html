@@ -2006,10 +2006,16 @@
       },
       <span class="key">"required_document_type"</span>: <span class="str">"National ID"</span>,
       <span class="key">"document_url"</span>: <span class="str">"https://appstaging.kaf.com.eg/private/..."</span>,
-      <span class="key">"approval_status"</span>: <span class="str">"pending"</span>
+      <span class="key">"approval_status"</span>: <span class="str">"pending"</span>, <span class="key">"item_rejection_reason"</span>: <span class="str">""</span>
     }
   ]
 }</pre>
+    <p><strong>Item fields:</strong></p>
+    <ul>
+      <li><code>approval_status</code> — per-item review outcome: <code>pending</code> | <code>approved</code> | <code>rejected</code>. The mix of item statuses drives the ER-level status (<code>approved</code> / <code>partially_approved</code> / <code>rejected</code>).</li>
+      <li><code>item_rejection_reason</code> — per-item rejection reason returned by the TPA reviewer (broker-visible). The ER-level <code>rejection_reason</code> covers whole-ER rejections.</li>
+      <li><code>required_document_type</code> / <code>document_url</code> — which supporting document (if any) the item needs and where the uploaded file lives.</li>
+    </ul>
     <p><strong>Error Responses:</strong></p>
     <ul><li><code>404</code> — ER not found or does not belong to you</li></ul>
 
@@ -2025,6 +2031,7 @@
     <h3 id="sme-s10-5">10.5 Add Item to Endorsement Request</h3>
     <div class="endpoint"><span class="method method-post">POST</span> /endorsement-requests/{er_id}/items/</div>
     <p>Adds a single item to a draft ER. Supports <code>addition</code>, <code>deletion</code>, and <code>update</code> action types. Accepts JSON or <code>multipart/form-data</code> (required when attaching a document).</p>
+    <p class="note"><strong>Uploading an item document:</strong> send the request as <code>multipart/form-data</code> and attach the file in the <code>document</code> field. One document per item — its type is whatever <code>required_document_type</code> the item carries (e.g. <code>Marriage Certificate</code> for spouse additions, <code>National ID</code> for name/NID/DOB updates). Check the item's <code>required_document_type</code> and <code>document_url</code> in <a href="#sme-s10-3">10.3 Get ER Details</a> to confirm what is required and whether it has been uploaded. To attach a document to an existing item, re-POST the item payload with the file or remove and re-add it.</p>
     <p>After every item is added, the ER's <code>er_type</code> is auto-recalculated (<code>addition</code> / <code>deletion</code> / <code>update</code> / <code>mixed</code>).</p>
 
     <p><strong>Addition item:</strong></p>
@@ -2760,6 +2767,7 @@
         <small>POST /endorsement-requests/{er_id}/cancel/ · Status draft → cancelled · Once submitted (pending) cancellation is not possible</small>
       </li>
     </ol>
+    <p class="note"><strong>Status updates / polling:</strong> the API does not currently provide webhooks. To track an ER decision, poll <a href="#sme-s10-3">10.3 Get ER Details</a> (<code>GET /endorsement-requests/{er_id}/</code>) — check each item's <code>approval_status</code> and <code>item_rejection_reason</code>. For invoice settlement, use the lightweight <a href="#sme-s9-7">9.7 Check Invoice Status</a> endpoint. A polling interval of once every 1–5 minutes per open ER/invoice is reasonable; avoid per-item or per-second polling.</p>
 
     <h3>ER Item Types</h3>
     <div class="item-cards">
