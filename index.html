@@ -1525,8 +1525,13 @@
         <tr><td>National ID</td><td>No</td><td>14-digit Egyptian National ID (can be filled later)</td></tr>
         <tr><td>Staff ID</td><td>No</td><td>Company staff/employee ID (can be filled later)</td></tr>
         <tr><td>Phone Number</td><td>No</td><td>11-digit mobile number (can be filled later)</td></tr>
+        <tr><td>Gender</td><td>Employees*</td><td><code>male</code> or <code>female</code> — required for SME medical employees at issuance</td></tr>
+        <tr><td>Occupation</td><td>Employees*</td><td>Job title — required for SME medical employees at issuance</td></tr>
+        <tr><td>Hiring Date</td><td>Employees*</td><td>YYYY-MM-DD — required for SME medical employees at issuance</td></tr>
+        <tr><td>Marital Status</td><td>Employees*</td><td><code>single</code>, <code>married</code>, <code>divorced</code>, or <code>widowed</code> — required for SME medical employees at issuance</td></tr>
       </tbody>
     </table>
+    <p class="note">*The four member fields are optional at quotation creation but required for employees before the request can be issued. Renewals and Group Life quotations are not asked for them.</p>
     <div class="callout">
       <strong>Medical Plan Minimum:</strong> Each medical plan (Medical Category) that appears in the Excel file must have <strong>at least 5 employees</strong> assigned to it. Only members with Member Type <code>employee</code> count toward this minimum — <code>spouse</code> and <code>child</code> members are <strong>not</strong> counted.
     </div>
@@ -1581,7 +1586,7 @@
     <div class="endpoint"><span class="method method-get">GET</span> /purchase-requests/</div>
     <p><strong>Query Parameters (optional):</strong></p>
     <ul>
-      <li><code>status</code> — Filter by status: <code>draft</code>, <code>pending_documents</code> (Pending Client Approval), <code>pending_issuance</code>, <code>issued</code>, <code>rejected</code>, <code>expired</code>.</li>
+      <li><code>status</code> — Filter by status: <code>draft</code>, <code>pending_documents</code> (Pending Client Approval), <code>pending_issuance</code>, <code>pending_second_review</code>, <code>pending_requirement</code>, <code>pending_review</code>, <code>pending_signature</code>, <code>issued</code>, <code>rejected</code>, <code>expired</code>.</li>
       <li><code>lead</code> — Filter by lead ID.</li>
       <li><code>page</code> — Page number (default: 1).</li>
       <li><code>page_size</code> — Items per page (default: 10).</li>
@@ -1598,6 +1603,14 @@
     <div class="endpoint"><span class="method method-get">GET</span> <span class="method method-patch">PATCH</span> /purchase-requests/{id}/</div>
     <p><strong>GET</strong> returns the complete quotation object including all member details.</p>
     <p>The object returned by <strong>GET</strong> and <strong>PATCH</strong> includes the read-only <code>listingStatus</code> field. Its value is <code>White</code>, <code>Black</code>, or <code>Pending</code> when no listing status has been set yet.</p>
+    <p><strong>Read-only response fields:</strong></p>
+    <ul>
+      <li><code>is_renewal</code> — <code>true</code> when this purchase request was created from a renewal offer.</li>
+      <li><code>policy_renewal_id</code> — ID of the linked policy renewal (<code>null</code> for new business).</li>
+      <li><code>insurance_register_state</code> — social-insurance register state, e.g. <code>pending_upload</code>, <code>pending_review</code>.</li>
+      <li><code>coverage_start_date</code> / <code>coverage_end_date</code> — policy coverage window once set.</li>
+      <li><code>status</code> — includes <code>pending_second_review</code>, parked automatically when issuance eligibility checks fail or a business-rule flag applies.</li>
+    </ul>
     <p><strong>PATCH</strong> (<code>application/json</code>) — Updatable fields (all optional):</p>
     <ul>
       <li><code>inception_date</code> (YYYY-MM-DD, must be tomorrow or later)</li>
@@ -1656,11 +1669,16 @@
       <span class="key">"life_premium"</span>: <span class="str">"1200.00"</span>,
       <span class="key">"national_id"</span>: <span class="str">""</span>,
       <span class="key">"staff_id"</span>: <span class="str">""</span>,
-      <span class="key">"mobile_number"</span>: <span class="str">""</span>
+      <span class="key">"mobile_number"</span>: <span class="str">""</span>,
+      <span class="key">"gender"</span>: <span class="str">"male"</span>,
+      <span class="key">"occupation"</span>: <span class="str">"Accountant"</span>,
+      <span class="key">"hiring_date"</span>: <span class="str">"2024-03-01"</span>,
+      <span class="key">"marital_status"</span>: <span class="str">"married"</span>
     }
   ]
 }</pre>
     <p>Empty strings for <code>national_id</code>, <code>staff_id</code>, or <code>mobile_number</code> indicate data that still needs to be provided before issuance.</p>
+    <p class="note"><strong>Member fields:</strong> SME medical quotations also carry <code>gender</code> (<code>male</code>/<code>female</code>), <code>occupation</code>, <code>hiring_date</code> (YYYY-MM-DD), and <code>marital_status</code> (<code>single</code>/<code>married</code>/<code>divorced</code>/<code>widowed</code>). These are required for employees at issuance and are populated from the member Excel workbook. Group Life members do not use them.</p>
 
     <h3 id="sme-s4-6">4.6 Update Members</h3>
     <div class="endpoint"><span class="method method-patch">PATCH</span> /purchase-requests/{id}/members/</div>
@@ -2367,7 +2385,7 @@
       <div class="flow-v-gap"></div>
       <div class="flow-v-row">
         <span class="fn fn-yellow">Submit for Issuance</span>
-        <span class="fn-label">→ status: <strong>pending_issuance</strong> (7.2) — validates all prerequisites</span>
+        <span class="fn-label">→ status: <strong>pending_issuance</strong> (7.2) — validates all prerequisites; failed checks/flags route to <strong>pending_second_review</strong></span>
       </div>
       <div class="flow-v-gap"></div>
       <div class="flow-v-row">
@@ -2398,7 +2416,7 @@
       <li><strong>Submit for Approval</strong> (7.1) → <code>Pending Client Approval</code>
         <small>Documents and member NID/staff/phone still editable at this stage</small>
       </li>
-      <li><strong>Submit for Issuance</strong> (7.2) → <code>pending_issuance</code>
+      <li><strong>Submit for Issuance</strong> (7.2) → <code>pending_issuance</code> (or <code>pending_second_review</code> if checks fail)
         <small>All members must have NID + staff_id + mobile · Signed doc must exist · Reimbursement must be set · company_name_on_ecard must be set</small>
       </li>
     </ol>
@@ -2720,6 +2738,11 @@
         </div>
         <div class="flow-v-gap"></div>
         <div class="flow-v-row">
+          <span class="fn fn-grey">pending_second_review ↩</span>
+          <span class="fn-label">auto-routed when eligibility checks fail or a rule flag applies — resumes to pending_issuance after review</span>
+        </div>
+        <div class="flow-v-gap"></div>
+        <div class="flow-v-row">
           <span class="fn fn-green">issued</span>
           <span class="fn-label">policy issued by admin</span>
         </div>
@@ -2747,6 +2770,10 @@
           <tr><td><span class="status status-draft">draft</span></td><td>Initial state after quotation creation</td><td>✅ Fully editable</td></tr>
           <tr><td><span class="status status-pending">Pending Client Approval</span></td><td>Submitted for client review; awaiting broker to push for issuance</td><td>⚠️ Docs + members only</td></tr>
           <tr><td><span class="status status-pending">pending_issuance</span></td><td>All docs submitted, awaiting admin to issue</td><td>❌ Locked</td></tr>
+          <tr><td><span class="status status-pending">pending_second_review</span></td><td>Auto-routed after submit when eligibility checks fail or a business-rule flag applies — POS reviews before resuming</td><td>❌ Locked</td></tr>
+          <tr><td><span class="status status-pending">pending_requirement</span></td><td>Waiting on additional requirements from the company (e.g. social-insurance register)</td><td>⚠️ Requirements only</td></tr>
+          <tr><td><span class="status status-pending">pending_review</span></td><td>Draft contract generated, under review</td><td>❌ Locked</td></tr>
+          <tr><td><span class="status status-pending">pending_signature</span></td><td>Awaiting signed documents</td><td>❌ Locked</td></tr>
           <tr><td><span class="status status-issued">issued</span></td><td>Policy issued by admin</td><td>❌ Read-only</td></tr>
           <tr><td><span class="status status-issued">tpa_services_activated</span></td><td>TPA activated — Policy Management fully enabled</td><td>✅ Via Policy Mgmt endpoints</td></tr>
           <tr><td><span class="status status-rejected">rejected</span></td><td>Rejected by admin — terminal</td><td>❌ Terminal</td></tr>
