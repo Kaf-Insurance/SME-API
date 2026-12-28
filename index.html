@@ -1074,6 +1074,14 @@
       <a href="#sme-s10-6b"><span class="num">10.6</span>Import Excel</a>
       <a href="#sme-s10-7"><span class="num">10.7</span>Remove Item</a>
       <a href="#sme-s10-8"><span class="num">10.8</span>Submit ER</a>
+      <a class="section-subtitle">Renewals</a>
+      <a href="#sme-s11-1"><span class="num">11.1</span>List Renewals</a>
+      <a href="#sme-s11-2"><span class="num">11.2</span>Lead Renewal Check</a>
+      <a href="#sme-s11-3"><span class="num">11.3</span>Standard Options</a>
+      <a href="#sme-s11-4"><span class="num">11.4</span>Plans Excel</a>
+      <a href="#sme-s11-5"><span class="num">11.5</span>Alternative Offer</a>
+      <a href="#sme-s11-6"><span class="num">11.6</span>Accept Offer</a>
+      <a href="#sme-s11-7"><span class="num">11.7</span>Reject Offer</a>
 
       <a class="section-title">Reference</a>
       <a href="#sme-workflow">Workflow Summary</a>
@@ -1188,6 +1196,15 @@
 
     <!-- ── What's New ── -->
     <div class="callout">
+      <h3>What's New — December 14, 2026</h3>
+      <p><strong>New features and changes:</strong></p>
+      <ul>
+        <li><strong>Policy Renewals (11.1–11.7)</strong> — new Renewals section: list renewal offers (<code>GET /renewals/</code>), check whether a lead is blocked by an open renewal, review standard no-change options, download the members/plans Excel workbook, create an alternative offer, and accept or reject an offer.</li>
+        <li><strong>Automatic issuance routing (7.2)</strong> — after preconditions pass, a clean request moves to <code>pending_issuance</code>; any failed eligibility check or business-rule flag routes it to <code>pending_second_review</code>. Reasons are internal only — responses expose just the status. Purchase-request responses now also expose <code>is_renewal</code>, <code>policy_renewal_id</code>, and <code>insurance_register_state</code>.</li>
+        <li><strong>Endorsement locks on closed policies (10.x)</strong> — all endorsement endpoints return <code>423 Locked</code> when the policy was renewed (<code>policy_renewed</code>), matured (<code>policy_matured</code>), rejected (<code>policy_rejected</code>), or expired (<code>policy_expired</code>). A deletion item whose <code>effective_date</code> is before the member's own inception date now returns <code>400</code>.</li>
+        <li><strong>New member fields on ER updates and Excel templates (10.5, 10.6)</strong> — <code>update_fields_data</code> (action_type <code>update</code>) now accepts <code>gender</code>, <code>occupation</code>, <code>hiring_date</code>, and <code>marital_status</code>. The export template / import flow carries matching <code>Gender</code>, <code>Occupation</code>, <code>Hiring Date</code>, and <code>Marital Status</code> columns on non-Group-Life products.</li>
+      </ul>
+
       <h3>What's New — December 7, 2026</h3>
       <p><strong>OCR Processing Endpoint (2.1)</strong><br>
       New endpoint <code>POST /sme/api/v2/ocr/process/</code> to extract structured data from document images (tax cards, commercial registers, quotations) via OCR before creating leads.</p>
@@ -1873,6 +1890,8 @@
     }
   ]
 }</pre>
+    <p class="note"><strong>Automatic issuance routing:</strong> once all preconditions above pass, a clean request moves to <code>pending_issuance</code> as before. If any eligibility check fails or a business-rule flag applies, the request is instead routed to <code>pending_second_review</code> for a second review. The reasons are internal only — responses expose just the status. Renewal identity (policy year and KAF number) is applied only when the request actually enters <code>pending_issuance</code>.</p>
+    <p class="note"><strong>Response fields:</strong> purchase-request responses now also expose <code>is_renewal</code>, <code>policy_renewal_id</code>, and <code>insurance_register_state</code>.</p>
 
     <hr>
 
@@ -1881,7 +1900,7 @@
     <div class="callout">
       <strong>Accessible only when <code>purchase_request.status = tpa_services_activated</code>.</strong><br>
       All endpoints enforce: (1) Ownership — <code>purchase_request.broker</code> must be the authenticated user. (2) Status — policy must be <code>tpa_services_activated</code>.<br>
-      <strong>Error behavior:</strong> Returns <code>404</code> if the policy does not exist or does not belong to you. Returns <code>403</code> with a message like <em>"This action requires TPA services to be activated on the policy. Current policy status: &quot;Issued&quot;."</em> if the policy exists but has the wrong status.
+      <strong>Error behavior:</strong> Returns <code>404</code> if the policy does not exist or does not belong to you. Returns <code>403</code> with a message like <em>"This action requires TPA services to be activated on the policy. Current policy status: &quot;Issued&quot;."</em> if the policy exists but has the wrong status. Returns <code>423 Locked</code> when the policy was renewed (<code>policy_renewed</code>), matured (<code>policy_matured</code>), rejected (<code>policy_rejected</code>), or expired (<code>policy_expired</code>) — endorsements are closed on such policies.
     </div>
 
     <div class="callout">
@@ -1924,6 +1943,7 @@
     <ul>
       <li><code>404</code> — Policy not found or does not belong to you</li>
       <li><code>403</code> — Policy exists but TPA services are not activated. Message includes current status</li>
+      <li><code>423</code> — Policy closed to endorsements (renewed / matured / rejected / expired)</li>
     </ul>
 
     <h3 id="sme-s10-2">10.2 Create Endorsement Request</h3>
@@ -1966,6 +1986,7 @@
       <li><code>400</code> — Open ER exists: response includes <code>existing_er_id</code> and <code>existing_er_status</code></li>
       <li><code>404</code> — Policy not found or does not belong to you</li>
       <li><code>403</code> — Policy exists but TPA services are not activated. Message includes current status</li>
+      <li><code>423</code> — Policy closed to endorsements (renewed / matured / rejected / expired)</li>
     </ul>
     <p class="note"><strong>Open ER Gate:</strong> Blocked if any ER with status <code>draft</code>, <code>pending</code>, or <code>partially_approved</code> exists. Exception: <code>partially_approved</code> with all items finalized (zero in <code>pending</code> approval) is allowed through.</p>
 
@@ -2017,7 +2038,10 @@
       <li><code>required_document_type</code> / <code>document_url</code> — which supporting document (if any) the item needs and where the uploaded file lives.</li>
     </ul>
     <p><strong>Error Responses:</strong></p>
-    <ul><li><code>404</code> — ER not found or does not belong to you</li></ul>
+    <ul>
+      <li><code>404</code> — ER not found or does not belong to you</li>
+      <li><code>423</code> — Policy closed to endorsements (renewed / matured / rejected / expired)</li>
+    </ul>
 
     <h3 id="sme-s10-4">10.4 Cancel Endorsement Request</h3>
     <div class="endpoint"><span class="method method-post">POST</span> /endorsement-requests/{er_id}/cancel/</div>
@@ -2026,6 +2050,7 @@
     <p><strong>Error Responses:</strong></p>
     <ul>
       <li><code>404</code> — ER not found, not in <code>draft</code> status, or does not belong to you</li>
+      <li><code>423</code> — Policy closed to endorsements (renewed / matured / rejected / expired)</li>
     </ul>
 
     <h3 id="sme-s10-5">10.5 Add Item to Endorsement Request</h3>
@@ -2069,7 +2094,7 @@
   <span class="key">"policy_member"</span>: <span class="num">45</span>,
   <span class="key">"effective_date"</span>: <span class="str">"2026-04-01"</span>
 }</pre>
-    <p><strong>Validations (deletion):</strong> <code>policy_member</code> must be <code>is_active=True</code> and belong to this policy.</p>
+    <p><strong>Validations (deletion):</strong> <code>policy_member</code> must be <code>is_active=True</code> and belong to this policy. An <code>effective_date</code> earlier than the member's own inception date returns <code>400</code>.</p>
     <p class="note"><strong>Employee cascade (enforced at submit, not at creation):</strong> if this member is an employee, all of their active dependents must also be added as deletion items before the ER can be submitted.</p>
 
     <p><strong>Update item (non-transactional):</strong></p>
@@ -2083,7 +2108,7 @@
 }</pre>
     <p><strong>Editable fields:</strong></p>
     <ul>
-      <li>General: <code>name</code>, <code>mobile_number</code>, <code>national_id</code>, <code>date_of_birth</code>, <code>bank_details</code> (only when policy <code>reimbursement_type = employee</code>), and <code>staff_id</code> (dependents only).</li>
+      <li>General: <code>name</code>, <code>mobile_number</code>, <code>national_id</code>, <code>date_of_birth</code>, <code>gender</code>, <code>occupation</code>, <code>hiring_date</code>, <code>marital_status</code>, <code>bank_details</code> (only when policy <code>reimbursement_type = employee</code>), and <code>staff_id</code> (dependents only).</li>
       <li>GTL path (group term life): <code>salary</code>, <code>life_category_id</code>, <code>subgroup_id</code> — handled separately from member profile fields.</li>
       <li><strong>Not editable mid-policy:</strong> <code>categories</code> (except the GTL <code>life_category_id</code>), <code>member_type</code>, and <code>country</code>. These require deletion + re-addition.</li>
     </ul>
@@ -2103,29 +2128,32 @@
     <ul>
       <li><code>400</code> — ER not in draft, invalid action_type, invalid category name, validation failure</li>
       <li><code>404</code> — ER not found, policy_member not found or not active</li>
+      <li><code>423</code> — Policy closed to endorsements (renewed / matured / rejected / expired)</li>
     </ul>
 
     <h3 id="sme-s10-6a">10.6 Export ER Template (Excel)</h3>
     <div class="endpoint"><span class="method method-get">GET</span> /endorsement-requests/{er_id}/export-template/</div>
     <p>Download an Excel template pre-populated with all active policy members. The broker edits this file offline — adds new rows for additions, changes Name or Phone on existing rows for updates — then re-imports it via the import endpoint.</p>
-    <p><strong>Template columns:</strong> Name, Date of Birth, Country, Medical Category, Life Category, Member Type, National ID, Staff ID, Phone, Effective Date</p>
+    <p><strong>Template columns:</strong> Name, Date of Birth, Country, Medical Category, Life Category, Member Type, National ID, Staff ID, Phone, Gender, Occupation, Hiring Date, Marital Status, Effective Date</p>
     <ul>
       <li>Medical/Life Category columns use <strong>names</strong> (e.g. K100), not IDs</li>
       <li>Existing members have Effective Date blank</li>
       <li>Any pending name/phone updates already in this ER are reflected in the export</li>
+      <li><code>Gender</code>, <code>Occupation</code>, <code>Hiring Date</code>, and <code>Marital Status</code> columns are included for non-Group-Life products and prefilled from existing members; <code>Gender</code> and <code>Marital Status</code> are rendered as dropdowns</li>
     </ul>
     <p><strong>Response:</strong> Excel file (<code>application/vnd.openxmlformats-officedocument.spreadsheetml.sheet</code>)</p>
     <p><strong>Error Responses:</strong></p>
     <ul>
       <li><code>404</code> — ER not found, not in <code>draft</code> status, or does not belong to you</li>
+      <li><code>423</code> — Policy closed to endorsements (renewed / matured / rejected / expired)</li>
     </ul>
 
     <h3 id="sme-s10-6b">10.6 Import ER Excel</h3>
     <div class="endpoint"><span class="method method-post">POST</span> /endorsement-requests/{er_id}/import/</div>
     <p>Import a filled Excel template to bulk-create ER items. Mirrors the frontend import logic:</p>
     <ul>
-      <li>Rows whose National ID matches an existing active member with changed name or phone → <strong>update</strong> items</li>
-      <li>Rows with no National ID match → <strong>addition</strong> items</li>
+      <li>Rows whose National ID matches an existing active member with changed values (name, phone, or any of the <code>Gender</code> / <code>Occupation</code> / <code>Hiring Date</code> / <code>Marital Status</code> columns) → <strong>update</strong> items</li>
+      <li>Rows with no National ID match → <strong>addition</strong> items; the new fields are carried in the item's <code>temp_member_data</code></li>
       <li>Unchanged rows are silently skipped</li>
     </ul>
     <p>Existing ER items are <strong>NOT</strong> cleared — new items are appended. Category columns accept names (e.g. <code>K100</code>).</p>
@@ -2149,6 +2177,7 @@
     <ul>
       <li><code>400</code> — No file uploaded, invalid Excel, empty sheet</li>
       <li><code>404</code> — ER not found, not in <code>draft</code> status, or does not belong to you</li>
+      <li><code>423</code> — Policy closed to endorsements (renewed / matured / rejected / expired)</li>
     </ul>
 
     <h3 id="sme-s10-7">10.7 Remove Item from Endorsement Request</h3>
@@ -2158,6 +2187,7 @@
     <p><strong>Error Responses:</strong></p>
     <ul>
       <li><code>404</code> — Item not found, ER not in draft, or does not belong to you</li>
+      <li><code>423</code> — Policy closed to endorsements (renewed / matured / rejected / expired)</li>
     </ul>
 
     <h3 id="sme-s10-8">10.8 Submit Endorsement Request</h3>
@@ -2168,7 +2198,7 @@
       <li><strong>Not empty</strong> — ER must have ≥ 1 item</li>
       <li><strong>Update items gate</strong> — every update item's <code>update_fields_data</code> must be non-empty and <code>old ≠ new</code> for each field</li>
       <li><strong>Employee deletion cascade gate</strong> — for every deletion item targeting an employee, all of that employee's active dependents (spouse/child whose <code>staff_id</code> equals the employee's <code>staff_id</code> exactly, or starts with <code>&quot;{staff_id}-&quot;</code>, e.g. <code>EMP001-1</code>, <code>EMP001-2</code>) must also be present as deletion items in this ER. Returns <code>400</code> with a <code>details</code> list per employee showing <code>employee_name</code>, <code>employee_id</code>, and <code>missing_dependents</code> (id, name, member_type).</li>
-      <li><strong>Effective date validation</strong> — each item's <code>effective_date</code> may be backdated up to 30 days or the policy inception date (whichever is closer), and set forward up to the policy's <code>coverage_end_date</code>. A new employee's inception date anchors the 30-day document window for that employee's dependents.</li>
+      <li><strong>Effective date validation</strong> — each item's <code>effective_date</code> may be backdated up to 30 days or the policy inception date (whichever is closer), and set forward up to the policy's <code>coverage_end_date</code>. A new employee's inception date anchors the 30-day document window for that employee's dependents. For deletion items, an <code>effective_date</code> before the member's own inception date returns <code>400</code>.</li>
       <li><strong>Addition data validation:</strong>
         <ul>
           <li>Required fields: <code>name</code>, <code>date_of_birth</code>, <code>national_id</code>, <code>member_type</code></li>
@@ -2198,6 +2228,98 @@
       <li><code>409 Conflict</code> — One or more items conflict with a pending item in another open ER. Includes <code>error</code> string and <code>conflicts</code> array (see gate 2 above).</li>
       <li><code>400</code> — Validation failed (NID errors, duplicates, missing staff ID, invalid medical category, missing dependents in employee deletion, missing documents, blocked child addition, etc.) — includes <code>details</code> array</li>
       <li><code>404</code> — ER not found, not in draft, or does not belong to you</li>
+      <li><code>423</code> — Policy closed to endorsements (renewed / matured / rejected / expired)</li>
+    </ul>
+
+    <hr>
+
+    <!-- ══════════ 11. RENEWALS ══════════ -->
+    <h2 id="sme-renewals">11. Renewals</h2>
+    <p>Manage policy renewals end-to-end: list the renewal offers on your policies, check whether a lead is blocked by an open renewal, review the standard no-change plan options, download the members/plans Excel workbook, create an alternative offer with a custom per-member plan selection, and accept or reject an offer.</p>
+
+    <h3 id="sme-s11-1">11.1 List Renewals</h3>
+    <div class="endpoint"><span class="method method-get">GET</span> /renewals/</div>
+    <p>Returns all renewals visible to the authenticated broker as an array of renewal objects.</p>
+    <p><strong>Query Parameters (optional):</strong></p>
+    <ul>
+      <li><code>status</code> — filter by renewal status: <code>pending</code> | <code>offer_accepted</code> | <code>renewed</code> | <code>rejected</code></li>
+      <li><code>quotation_id</code> — filter by the source quotation / purchase request id</li>
+    </ul>
+    <p><strong>Success Response (200 OK):</strong></p>
+    <pre class="json">[
+  {
+    <span class="key">"id"</span>: <span class="num">12</span>,
+    <span class="key">"status"</span>: <span class="str">"pending"</span>,
+    <span class="comment">...renewal fields...</span>
+  }
+]</pre>
+
+    <h3 id="sme-s11-2">11.2 Lead Renewal Check</h3>
+    <div class="endpoint"><span class="method method-get">GET</span> /renewals/lead-check/{lead_id}/</div>
+    <p>Checks whether a lead is blocked because a renewal is already in progress for it.</p>
+    <p><strong>Success Response (200 OK):</strong></p>
+    <pre class="json">{
+  <span class="key">"blocked"</span>: <span class="kw">true</span>,
+  <span class="key">"message"</span>: <span class="str">"A renewal is already in progress for this lead."</span>
+}</pre>
+    <p><code>blocked</code> is <code>false</code> and <code>message</code> is <code>null</code> when nothing blocks the lead.</p>
+
+    <h3 id="sme-s11-3">11.3 Standard Options</h3>
+    <div class="endpoint"><span class="method method-get">GET</span> /renewals/{pk}/standard-options/</div>
+    <p>Returns the standard no-change offer quotations generated for this renewal — the current roster and plan assignments carried forward to the next policy year.</p>
+    <p><strong>Success Response (200 OK):</strong> array of offer quotation objects.</p>
+
+    <h3 id="sme-s11-4">11.4 Download Plans Excel</h3>
+    <div class="endpoint"><span class="method method-get">GET</span> /renewals/{pk}/plans-excel/</div>
+    <p>Downloads an <code>.xlsx</code> workbook listing the renewal's members and their plan assignments — the same sheet used to prepare an alternative offer offline.</p>
+    <p><strong>Response:</strong> Excel file (<code>application/vnd.openxmlformats-officedocument.spreadsheetml.sheet</code>)</p>
+
+    <h3 id="sme-s11-5">11.5 Create Alternative Offer</h3>
+    <div class="endpoint"><span class="method method-post">POST</span> /renewals/{pk}/alternatives/</div>
+    <p>Creates an alternative offer quotation with a custom per-member plan selection.</p>
+    <p><strong>Request Body (JSON):</strong></p>
+    <pre class="json">{
+  <span class="key">"members"</span>: [
+    {
+      <span class="key">"policy_member_id"</span>: <span class="num">1</span>,
+      <span class="key">"medical_category_id"</span>: <span class="num">1</span>,
+      <span class="key">"life_category_id"</span>: <span class="num">1</span>
+    }
+  ]
+}</pre>
+    <p><strong>Rules:</strong></p>
+    <ul>
+      <li>Every roster member must appear <strong>exactly once</strong> — missing or duplicated members return <code>400</code>.</li>
+      <li>Only approved plan template ids are accepted in <code>medical_category_id</code> / <code>life_category_id</code>; anything else returns <code>400</code>.</li>
+      <li>A dependent may not be placed on a higher plan than their employee — returns <code>400</code>.</li>
+      <li>A selection identical to the standard offer (no change) returns <code>400</code>.</li>
+      <li>Returns <code>400</code> when the renewal decision is already locked (offer accepted or rejected).</li>
+    </ul>
+
+    <h3 id="sme-s11-6">11.6 Accept Offer</h3>
+    <div class="endpoint"><span class="method method-post">POST</span> /renewals/{pk}/quotations/{quotation_id}/accept/</div>
+    <p><strong>No request body.</strong> Accepts one of the renewal's offer quotations (standard or alternative) and promotes/creates the linked purchase request in <code>pending_documents</code> status, ready for the normal document → issuance flow.</p>
+    <p><strong>Success Response (200 OK):</strong></p>
+    <pre class="json">{
+  <span class="key">"purchase_request_id"</span>: <span class="num">456</span>,
+  <span class="key">"purchase_request_status"</span>: <span class="str">"pending_documents"</span>,
+  <span class="key">"issuance_block_reason"</span>: <span class="kw">null</span>
+}</pre>
+    <p><code>issuance_block_reason</code> is non-<code>null</code> when the new purchase request cannot be submitted for issuance yet — e.g. an open endorsement still exists on the expiring policy.</p>
+    <p><strong>Error Responses:</strong></p>
+    <ul>
+      <li><code>400</code> — Renewal decision already locked (offer already accepted or rejected)</li>
+    </ul>
+
+    <h3 id="sme-s11-7">11.7 Reject Offer</h3>
+    <div class="endpoint"><span class="method method-post">POST</span> /renewals/{pk}/reject/</div>
+    <p>Rejects the pending renewal offer.</p>
+    <p><strong>Request Body (JSON):</strong></p>
+    <pre class="json">{ <span class="key">"reason"</span>: <span class="str">"Client decided not to renew."</span> }</pre>
+    <p><code>reason</code> is required, minimum 3 characters.</p>
+    <p><strong>Error Responses:</strong></p>
+    <ul>
+      <li><code>400</code> — Missing or too-short <code>reason</code>, or the renewal is not an unaccepted <code>pending</code> offer</li>
     </ul>
 
     <hr>
@@ -2976,6 +3098,13 @@
         <tr><td>10.6</td><td><span class="method method-post">POST</span></td><td><code>/endorsement-requests/{er_id}/import/</code></td><td>Import filled Excel to bulk-create ER items</td></tr>
         <tr><td>10.7</td><td><span class="method method-delete">DELETE</span></td><td><code>/endorsement-requests/{er_id}/items/{item_id}/</code></td><td>Remove item from draft ER</td></tr>
         <tr><td>10.8</td><td><span class="method method-post">POST</span></td><td><code>/endorsement-requests/{er_id}/submit/</code></td><td>Submit ER for operations review</td></tr>
+        <tr><td>11.1</td><td><span class="method method-get">GET</span></td><td><code>/renewals/</code></td><td>List renewals (optional <code>?status=</code> and <code>?quotation_id=</code> filters)</td></tr>
+        <tr><td>11.2</td><td><span class="method method-get">GET</span></td><td><code>/renewals/lead-check/{lead_id}/</code></td><td>Check whether a lead is blocked by an open renewal</td></tr>
+        <tr><td>11.3</td><td><span class="method method-get">GET</span></td><td><code>/renewals/{pk}/standard-options/</code></td><td>Standard no-change offer quotations</td></tr>
+        <tr><td>11.4</td><td><span class="method method-get">GET</span></td><td><code>/renewals/{pk}/plans-excel/</code></td><td>Download members/plans Excel workbook</td></tr>
+        <tr><td>11.5</td><td><span class="method method-post">POST</span></td><td><code>/renewals/{pk}/alternatives/</code></td><td>Create alternative offer (per-member plan selection)</td></tr>
+        <tr><td>11.6</td><td><span class="method method-post">POST</span></td><td><code>/renewals/{pk}/quotations/{quotation_id}/accept/</code></td><td>Accept offer — purchase request in pending_documents</td></tr>
+        <tr><td>11.7</td><td><span class="method method-post">POST</span></td><td><code>/renewals/{pk}/reject/</code></td><td>Reject offer (reason required)</td></tr>
       </tbody>
     </table>
 
