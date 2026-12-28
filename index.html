@@ -1203,7 +1203,7 @@
         <li><strong>Policy Renewals (11.1–11.7)</strong> — new Renewals section: list renewal offers (<code>GET /renewals/</code>), check whether a lead is blocked by an open renewal, review standard no-change options, download the members/plans Excel workbook, create an alternative offer, and accept or reject an offer.</li>
         <li><strong>Automatic issuance routing (7.2)</strong> — after preconditions pass, a clean request moves to <code>pending_issuance</code>; any failed eligibility check or business-rule flag routes it to <code>pending_second_review</code>. Purchase-request responses now also expose <code>is_renewal</code>, <code>policy_renewal_id</code>, and <code>insurance_register_state</code>.</li>
         <li><strong>Endorsement locks on closed policies (10.x)</strong> — all endorsement endpoints return <code>423 Locked</code> when the policy was renewed (<code>policy_renewed</code>), matured (<code>policy_matured</code>), rejected (<code>policy_rejected</code>), or expired (<code>policy_expired</code>). A deletion item whose <code>effective_date</code> is before the member's own inception date now returns <code>400</code>.</li>
-        <li><strong>New member fields on ER updates and Excel templates (10.5, 10.6)</strong> — <code>update_fields_data</code> (action_type <code>update</code>) now accepts <code>gender</code>, <code>occupation</code>, <code>hiring_date</code>, and <code>marital_status</code>. The export template / import flow carries matching <code>Gender</code>, <code>Occupation</code>, <code>Hiring Date</code>, and <code>Marital Status</code> columns on non-Group-Life products.</li>
+        <li><strong>New member fields on ER updates and Excel templates (10.5, 10.6)</strong> — <code>update_fields_data</code> (action_type <code>update</code>) now accepts <code>gender</code>, <code>occupation</code>, <code>hiring_date</code>, and <code>marital_status</code>. The export template / import flow carries matching <code>Gender</code>, <code>Occupation</code>, <code>Hiring Date</code>, and <code>Marital Status</code> columns.</li>
       </ul>
 
       <h3>What's New — December 7, 2026</h3>
@@ -2204,7 +2204,7 @@
       <li>Medical/Life Category columns use <strong>names</strong> (e.g. K100), not IDs</li>
       <li>Existing members have Effective Date blank</li>
       <li>Any pending name/phone updates already in this ER are reflected in the export</li>
-      <li><code>Gender</code>, <code>Occupation</code>, <code>Hiring Date</code>, and <code>Marital Status</code> columns are included for non-Group-Life products and prefilled from existing members; <code>Gender</code> and <code>Marital Status</code> are rendered as dropdowns</li>
+      <li><code>Gender</code>, <code>Occupation</code>, <code>Hiring Date</code>, and <code>Marital Status</code> columns are prefilled from existing members; <code>Gender</code> and <code>Marital Status</code> are rendered as dropdowns</li>
     </ul>
     <p><strong>Response:</strong> Excel file (<code>application/vnd.openxmlformats-officedocument.spreadsheetml.sheet</code>)</p>
     <p><strong>Error Responses:</strong></p>
